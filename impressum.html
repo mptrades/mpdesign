@@ -8,19 +8,20 @@
 <meta property="og:title" content="Impressum – brax design">
 <meta property="og:description" content="Impressum von braxdesign.de">
 <meta property="og:image" content="https://braxdesign.de/img/og.jpg">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#eeede8">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
-<header class="nav"><div class="wrap">
+<header class="nav">
   <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="692" height="174"></a>
   <nav aria-label="Hauptmenü"><ul><li><a href="projekte.html">Projekte</a></li><li><a href="index.html#kunst">Kunst</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
-</div></header>
+</header>
 <main>
-<div class="page-head"><div class="wrap"><p class="eyebrow">Rechtliches</p><h1>Impressum</h1></div></div>
+<header class="ph wrap"><p class="mono">(Rechtliches)</p><h1 class="giant" style="font-size:clamp(64px,11vw,180px)"><span class="ln"><span>Impressum</span></span></h1></header>
 <div class="legal">
   <div class="eye"><span>Legal</span></div>
   <h1>IMPRESSUM</h1>
@@ -71,19 +72,20 @@
 
   </div>
 </main>
-<footer>
+<footer data-p="end">
   <div class="wrap">
-    <p class="big rv">Lass uns etwas<br><em>bauen.</em></p>
-    <a class="mail rv d1" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com ↗</a>
+    <p class="mono" style="color:var(--mint)">(Kontakt)</p>
+    <a class="foot-cta" href="kontakt.html">Lass uns reden <span class="arr">→</span></a>
     <div class="foot-grid">
-      <div><img class="foot-logo" src="img/logo.png" alt="brax design" width="692" height="174"><p>Software, Kunst und Web von Max Pörtner – aus Kriftel bei Frankfurt.</p></div>
+      <div><b>E-Mail</b><a class="foot-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></div>
       <div><b>Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="kontakt.html">Kontakt</a></div>
       <div><b>Projekte</b><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a><a href="https://braxart23.com" target="_blank" rel="noopener">Braxart</a></div>
       <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
     </div>
-    <div class="copy"><span>© 2026 brax design · Max Pörtner</span><span>Gestaltet und entwickelt in Kriftel.</span></div>
   </div>
+  <div class="foot-word" aria-hidden="true">brax design</div>
+  <div class="copy mono"><span>© 2026 brax design · Max Pörtner</span><span>Kriftel bei Frankfurt</span></div>
 </footer>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>

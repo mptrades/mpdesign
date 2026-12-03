@@ -2,7 +2,7 @@
 (Files starting with "_" are not published by GitHub Pages.)"""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-V = '6'  # bump to bust browser caches after CSS/JS changes
+V = '7'  # bump to bust browser caches after CSS/JS changes
 
 NAV = [('projekte.html', 'Projekte'), ('index.html#kunst', 'Kunst'), ('ueber.html', 'Über mich'), ('kontakt.html', 'Kontakt')]
 
@@ -18,37 +18,46 @@ def page(file, title, desc, body):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://braxdesign.de/img/og.jpg">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#eeede8">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={V}">
 </head>
 <body>
-<header class="nav"><div class="wrap">
+<header class="nav">
   <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="692" height="174"></a>
   <nav aria-label="Hauptmenü"><ul>{links}</ul></nav>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
-</div></header>
+</header>
 <main>
 {body}
 </main>
-<footer>
+<footer data-p="end">
   <div class="wrap">
-    <p class="big rv">Lass uns etwas<br><em>bauen.</em></p>
-    <a class="mail rv d1" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com ↗</a>
+    <p class="mono" style="color:var(--mint)">(Kontakt)</p>
+    <a class="foot-cta" href="kontakt.html">Lass uns reden <span class="arr">→</span></a>
     <div class="foot-grid">
-      <div><img class="foot-logo" src="img/logo.png" alt="brax design" width="692" height="174"><p>Software, Kunst und Web von Max Pörtner – aus Kriftel bei Frankfurt.</p></div>
+      <div><b>E-Mail</b><a class="foot-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></div>
       <div><b>Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="kontakt.html">Kontakt</a></div>
       <div><b>Projekte</b><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a><a href="https://braxart23.com" target="_blank" rel="noopener">Braxart</a></div>
       <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
     </div>
-    <div class="copy"><span>© 2026 brax design · Max Pörtner</span><span>Gestaltet und entwickelt in Kriftel.</span></div>
   </div>
+  <div class="foot-word" aria-hidden="true">brax design</div>
+  <div class="copy mono"><span>© 2026 brax design · Max Pörtner</span><span>Kriftel bei Frankfurt</span></div>
 </footer>
 <script src="main.js?v={V}" defer></script>
 </body>
 </html>
 '''
+
+def head(label, title, lead, side=''):
+    return f'''<header class="ph wrap">
+  <p class="mono fade">({label})</p>
+  <h1 class="giant"><span class="ln"><span>{title}</span></span></h1>
+  <div class="ph-row fade"><p class="lead">{lead}</p>{side}</div>
+</header>'''
 
 PROJECTS = [
   ('nuvalu', 'Fintech · B2B-Software', 'https://inneryield.de', 'img/inneryield.jpg',
@@ -65,68 +74,71 @@ PROJECTS = [
    ['Malerei', 'Ausstellungen', 'Website']),
 ]
 
-def proj_rows(items):
-    return '\n'.join(f'''<a class="proj" href="{url}" target="_blank" rel="noopener">
-  <div class="proj-img"><img src="{img}" alt="{name}" loading="lazy"></div>
-  <div><span class="proj-num">0{i}</span><h3>{name}</h3><p class="muted" style="margin-bottom:14px">{cat}</p><p>{txt}</p>
-  <div class="tags">{''.join(f'<span>{t}</span>' for t in tags)}</div><span class="more">{url.split('//')[1]} <span class="arr">↗</span></span></div>
-</a>''' for i, (name, cat, url, img, txt, tags) in enumerate(items, 1))
+CARDS = '\n'.join(f'''<a class="card" href="{url}" target="_blank" rel="noopener">
+  <div class="card-img"><img src="{img}" alt="{name}" loading="lazy"></div>
+  <div class="card-meta"><h3>{name}</h3><span class="mono mute">0{i} — {cat}</span></div>
+  <p>{txt.split(':')[0].split(' – ')[0]}.</p>
+</a>''' for i, (name, cat, url, img, txt, tags) in enumerate(PROJECTS, 1))
 
-HOME = f'''<section class="hero">
-  <div class="hero-mark"><img src="img/logo-mark.png" alt="" width="295" height="255"></div>
-  <div class="wrap">
-    <div>
-      <p class="eyebrow" style="margin-bottom:30px;opacity:0;animation:fade 1s .3s forwards">Max Pörtner · brax design</p>
-      <h1><span class="line"><span>Ich baue <em>Software,</em></span></span><span class="line"><span>male <em>Bilder</em> und</span></span><span class="line"><span>gestalte das <em>Web.</em></span></span></h1>
-    </div>
-    <div class="hero-side">
-      <p class="lead">brax design ist das Dach über allem, was ich entwickle und erschaffe – von Fintech-Software über Apps bis zu Kunst an der Wand.</p>
-      <div><a class="btn" href="projekte.html">Projekte ansehen <span class="arr">→</span></a></div>
-    </div>
-  </div>
-  <div class="wrap"><div class="hero-meta"><span><b>Studium</b> · Digital Business Management, HS RheinMain</span><span><b>Beruf</b> · Junior Consultant, wi3-consulting</span><span><b>Basis</b> · Kriftel bei Frankfurt</span></div></div>
-</section>
-
-<section id="projekte" style="padding-top:40px">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow rv">Ausgewählte Projekte</p><h2 class="rv d1">Vier Projekte, <em>ein Anspruch.</em></h2></div><p class="lead rv d2">Jedes Projekt habe ich selbst konzipiert, gestaltet und an den Start gebracht.</p></div>
-    {proj_rows(PROJECTS)}
-  </div>
-</section>
-
-<section class="dark" id="kunst">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow rv">Braxart</p><h2 class="rv d1">Kunst, die man <em>nicht scrollt.</em></h2></div>
-      <div class="rv d2"><p class="lead" style="margin-bottom:28px">Pop Art und Graffiti auf Leinwand. Leistungskurs Kunst, Praktikum in einer Grafikagentur – und seitdem eigene Bilder, die verkauft und ausgestellt werden.</p><a class="btn" href="https://braxart23.com" target="_blank" rel="noopener">Zur Galerie <span class="arr">↗</span></a></div></div>
-    <div class="gallery">
-      <figure class="rv"><img src="img/art-madelyn.jpg" alt="Gemälde Madelyn im Wohnraum" loading="lazy"><figcaption>Madelyn</figcaption></figure>
-      <figure class="rv d1 tall"><img src="img/art-dagobert.jpg" alt="Pop-Art-Gemälde Dagobert" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
-      <figure class="rv d2 tall"><img src="img/art-portrait.jpg" alt="Pop-Art-Gemälde Portrait" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
+HOME = f'''<section class="hero" data-p="top">
+  <div class="hero-top wrap mono fade"><span>Max Pörtner — brax design</span><span>Kriftel, DE · <span id="clock">--:--</span></span></div>
+  <img class="hero-mark" src="img/logo-mark.png" alt="" width="295" height="255">
+  <div>
+    <h1 class="giant" aria-label="Max Pörtner"><span class="ln"><span>Max Pörtner</span></span></h1>
+    <div class="hero-bot wrap fade">
+      <p class="mono">Software<br>Kunst<br>Web</p>
+      <p class="hero-lead">Ich entwickle Software, male Bilder und gestalte Websites. brax design ist das Dach darüber.</p>
+      <a class="mono scroll-hint" href="#arbeiten">Scrollen <i></i></a>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow rv">Was ich mache</p><h2 class="rv d1">Drei Disziplinen, <em>ein Kopf.</em></h2></div></div>
-    <div class="disc">
-      <div class="rv"><span class="n">i.</span><h3>Software & Apps</h3><p>Produkte von der Idee bis zum Release – mit Next.js, React und TypeScript, KI-gestützten Workflows und einem Auge für Details.</p></div>
-      <div class="rv d1"><span class="n">ii.</span><h3>Kunst</h3><p>Großformatige Pop Art und Graffiti unter dem Namen Braxart – verkauft, ausgestellt und auf Anfrage als Auftragsarbeit.</p></div>
-      <div class="rv d2"><span class="n">iii.</span><h3>Web & Design</h3><p>Websites, Markenauftritte und UX/UI – ruhig, schnell und so gestaltet, dass sie zur Sache passen.</p></div>
+<div class="marquee" aria-hidden="true"><div class="mq">{('<span>Software</span><span>Kunst</span><span>Webdesign</span><span>Apps</span>' * 4)}</div></div>
+
+<section class="statement wrap" data-p>
+  <p class="mono mute">(Über mich)</p>
+  <p class="words">Ich studiere Digital Business Management, arbeite als Junior Consultant und baue eigene Produkte. Am liebsten Dinge, die man benutzen, anfassen oder an die Wand hängen kann.</p>
+</section>
+
+<section class="hscroll" id="arbeiten" data-p="pin" style="--n:4">
+  <div class="pin">
+    <div class="hs-head wrap"><h2>Ausgewählte<br><span class="mute">Arbeiten</span></h2><span class="mono">(04)</span></div>
+    <div class="track">
+      {CARDS}
+      <a class="card card-end" href="projekte.html"><span>Alle<br>Projekte →</span></a>
     </div>
+    <div class="hs-bar"><i></i></div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap about">
-    <div class="pic rv"><img src="img/skyline.jpg" alt="Frankfurter Skyline im Abendlicht" loading="lazy"></div>
-    <div>
-      <p class="eyebrow rv">Über mich</p>
-      <h2 class="rv d1" style="margin-top:18px">Zwischen Code, <em>Leinwand</em> und Finanzmarkt.</h2>
-      <ul class="facts rv d2"><li>Studium<span>B.A. Digital Business Management</span></li><li>Job<span>Junior Consultant, wi3-consulting</span></li><li>Seit 2022<span>Finanzmärkte & Trading</span></li></ul>
-      <a class="btn rv d3" href="ueber.html">Mehr über mich <span class="arr">→</span></a>
+<section class="art" id="kunst" data-p>
+  <div class="art-word" aria-hidden="true">Braxart · Braxart</div>
+  <div class="wrap art-grid">
+    <div class="art-txt">
+      <p class="mono" style="color:var(--mint)">(Kunst)</p>
+      <h2>Pop Art und Graffiti <span style="color:#7d807a">auf Leinwand.</span></h2>
+      <p>Leistungskurs Kunst, Praktikum in einer Grafikagentur – und seitdem eigene Bilder unter dem Namen Braxart, die verkauft und ausgestellt werden.</p>
+      <a class="pill" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com ↗</a>
     </div>
+    <figure class="a1" style="--s:-80px"><img src="img/art-madelyn.jpg" alt="Gemälde Madelyn im Wohnraum" loading="lazy"><figcaption>Madelyn</figcaption></figure>
+    <figure class="a2" style="--s:60px"><img src="img/art-dagobert.jpg" alt="Pop-Art-Gemälde" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
+    <figure class="a3" style="--s:-140px"><img src="img/art-portrait.jpg" alt="Pop-Art-Porträt" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
   </div>
+</section>
+
+<section class="sec wrap">
+  <div class="sec-top"><h2 class="rv">Was ich<br><span class="mute">mache.</span></h2><p class="mono mute rv d1">(03 Disziplinen)</p></div>
+  <div class="rows">
+    <div class="row rv"><span class="mono">01</span><h3>Software & Apps</h3><p>Produkte von der Idee bis zum Release – mit Next.js, React und TypeScript, KI-gestützten Workflows und einem Auge für Details.</p></div>
+    <div class="row rv"><span class="mono">02</span><h3>Kunst</h3><p>Großformatige Pop Art und Graffiti unter dem Namen Braxart – verkauft, ausgestellt und auf Anfrage als Auftragsarbeit.</p></div>
+    <div class="row rv"><span class="mono">03</span><h3>Web & Design</h3><p>Websites, Markenauftritte und UX/UI – ruhig, schnell und so gestaltet, dass sie zur Sache passen.</p></div>
+  </div>
+</section>
+
+<section class="grow" data-p>
+  <div class="grow-img"><img src="img/skyline.jpg" alt="Frankfurter Skyline im Abendlicht" loading="lazy"></div>
+  <div class="grow-txt wrap"><h2 class="rv">Zwischen Code, Leinwand <span class="mute">und Finanzmarkt.</span></h2>
+    <div class="rv d1"><p class="lead" style="margin-bottom:28px">Studium an der Hochschule RheinMain, Beratung bei wi3-consulting und seit 2022 an den Finanzmärkten. Zu Hause in Kriftel bei Frankfurt.</p><a class="pill" href="ueber.html">Mehr über mich →</a></div></div>
 </section>'''
 
 CONCEPTS = [('KÓKKOS', 'Café & Meze, Hofheim', 'https://mptrades.github.io/kokkos/'),
@@ -135,42 +147,53 @@ CONCEPTS = [('KÓKKOS', 'Café & Meze, Hofheim', 'https://mptrades.github.io/kok
             ('Kizushi', 'Asian Fusion, Hofheim', 'https://mptrades.github.io/shushi/'),
             ('Vibez', 'Lounge, Kriftel', 'https://mptrades.github.io/vibez/')]
 
-PROJ_PAGE = f'''<div class="page-head"><div class="wrap"><p class="eyebrow">Projekte</p><h1>Ideen, die <em>live</em> gegangen sind.</h1><p class="lead">Eigene Produkte, eigene Kunst und Website-Entwürfe für Betriebe aus der Region.</p></div></div>
-<section style="padding-top:0"><div class="wrap">{proj_rows(PROJECTS)}</div></section>
-<section style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow rv">Web-Entwürfe</p><h2 class="rv d1">Websites für <em>lokale Betriebe.</em></h2></div><p class="lead rv d2">Konzepte und Entwürfe, mit denen ich Gestaltung und Umsetzung für echte Branchen durchgespielt habe.</p></div>
-  <div class="small-list">{''.join(f'<a class="rv" href="{u}" target="_blank" rel="noopener"><span><b>{n}</b><small>{d}</small></span><span>↗</span></a>' for n, d, u in CONCEPTS)}</div>
-</div></section>'''
+PJ = '\n'.join(f'''<article class="pj">
+  <a class="clip" href="{url}" target="_blank" rel="noopener"><img src="{img}" alt="{name}" loading="lazy"></a>
+  <div class="pj-txt rv"><p class="mono mute">0{i} — {cat}</p><h2>{name}</h2><p>{txt}</p>
+    <div class="tags">{''.join(f'<span>{t}</span>' for t in tags)}</div>
+    <a class="pill" href="{url}" target="_blank" rel="noopener">{url.split('//')[1]} ↗</a></div>
+</article>''' for i, (name, cat, url, img, txt, tags) in enumerate(PROJECTS, 1))
 
-ABOUT = '''<div class="page-head"><div class="wrap"><p class="eyebrow">Über mich</p><h1>Hi, ich bin <em>Max.</em></h1><p class="lead">Ich studiere Digital Business Management, arbeite als Junior Consultant und baue nebenbei Produkte, die ich selbst gern benutzen würde. Wenn ich nicht code, male ich.</p></div></div>
-<section style="padding-top:0"><div class="wrap"><div class="pic rv" style="border-radius:22px;overflow:hidden;aspect-ratio:21/9"><img src="img/skyline.jpg" alt="Frankfurter Skyline" style="width:100%;height:100%;object-fit:cover"></div></div></section>
-<section style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow rv">Werdegang</p><h2 class="rv d1">Bisher.</h2></div></div>
-  <div class="tl">
-    <div class="rv"><time>seit Okt. 2026</time><div><h3>Junior Consultant · wi3-consulting</h3><p>IT & Controlling / Marketing – Mitarbeit an Beratungsprojekten, digitalen Lösungen sowie Marketing- und IT-Konzepten.</p></div></div>
-    <div class="rv"><time>2026 – 2029</time><div><h3>B.A. Digital Business Management</h3><p>Hochschule RheinMain, Wiesbaden.</p></div></div>
-    <div class="rv"><time>2024 – 2026</time><div><h3>nuvalu, UniCockpit, Knowy</h3><p>Eigene Software-Produkte: Konzeption, Design, Entwicklung, Release und Marketing – von der Investmentsoftware bis zur App im App Store.</p></div></div>
-    <div class="rv"><time>Abitur 2026</time><div><h3>Main-Taunus-Schule, Hofheim</h3><p>Leistungskurse Kunst und Englisch, Neigungskurs Mathematik.</p></div></div>
-    <div class="rv"><time>Praktika</time><div><h3>Bieker AG · Gravhics</h3><p>Architekturbüro und Grafikdesign-Agentur – zwei Blicke darauf, wie Gestaltung im echten Auftrag funktioniert.</p></div></div>
-    <div class="rv"><time>seit 2022</time><div><h3>Finanzmärkte & Trading</h3><p>Marktanalyse und eigene Handelsansätze, inklusive Prop-Trading mit bestandenen Evaluierungen und realisierten Auszahlungen.</p></div></div>
-    <div class="rv"><time>laufend</time><div><h3>Braxart</h3><p>Verkauf eigener Kunstwerke und Teilnahme an Ausstellungen.</p></div></div>
-  </div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow rv">Werkzeuge</p><h2 class="rv d1">Womit ich <em>arbeite.</em></h2></div></div>
+PROJ_PAGE = head('Projekte', 'Arbeiten', 'Eigene Produkte, eigene Kunst und Website-Entwürfe für Betriebe aus der Region.', '<span class="mono">(04 + 05)</span>') + f'''
+<section class="wrap">{PJ}</section>
+<section class="sec wrap">
+  <div class="sec-top"><h2 class="rv">Web-Entwürfe für<br><span class="mute">lokale Betriebe.</span></h2><p class="lead rv d1">Konzepte, mit denen ich Gestaltung und Umsetzung für echte Branchen durchgespielt habe.</p></div>
+  <div class="rows">{''.join(f'<a class="row rv" href="{u}" target="_blank" rel="noopener"><span class="mono">0{i}</span><h3>{n}</h3><p class="mono">{d} ↗</p></a>' for i, (n, d, u) in enumerate(CONCEPTS, 1))}</div>
+</section>'''
+
+TL = [('seit Okt. 2026', 'Junior Consultant · wi3-consulting', 'IT & Controlling / Marketing – Mitarbeit an Beratungsprojekten, digitalen Lösungen sowie Marketing- und IT-Konzepten.'),
+      ('2026 – 2029', 'B.A. Digital Business Management', 'Hochschule RheinMain, Wiesbaden.'),
+      ('2024 – 2026', 'nuvalu, UniCockpit, Knowy', 'Eigene Software-Produkte: Konzeption, Design, Entwicklung, Release und Marketing – von der Investmentsoftware bis zur App im App Store.'),
+      ('Abitur 2026', 'Main-Taunus-Schule, Hofheim', 'Leistungskurse Kunst und Englisch, Neigungskurs Mathematik.'),
+      ('Praktika', 'Bieker AG · Gravhics', 'Architekturbüro und Grafikdesign-Agentur – zwei Blicke darauf, wie Gestaltung im echten Auftrag funktioniert.'),
+      ('seit 2022', 'Finanzmärkte & Trading', 'Marktanalyse und eigene Handelsansätze, inklusive Prop-Trading mit bestandenen Evaluierungen und realisierten Auszahlungen.'),
+      ('laufend', 'Braxart', 'Verkauf eigener Kunstwerke und Teilnahme an Ausstellungen.')]
+
+ABOUT = head('Über mich', 'Hi, ich bin Max', 'Student, Junior Consultant, Entwickler und Maler – aus Kriftel bei Frankfurt.') + f'''
+<section class="statement wrap" data-p style="padding-top:40px">
+  <p class="words">Ich baue Produkte, die ich selbst gern benutzen würde. Wenn ich nicht code, male ich. Und dazwischen schaue ich auf die Märkte.</p>
+</section>
+<section class="grow" data-p style="padding-bottom:0"><div class="grow-img"><img src="img/skyline.jpg" alt="Frankfurter Skyline" loading="lazy"></div></section>
+<section class="sec wrap">
+  <div class="sec-top"><h2 class="rv">Bisher.</h2><p class="mono mute rv d1">(Werdegang)</p></div>
+  <div class="rows tl">{''.join(f'<div class="row rv"><time>{t}</time><h3>{h}</h3><p>{p}</p></div>' for t, h, p in TL)}</div>
+</section>
+<section class="wrap" style="padding-bottom:clamp(90px,12vw,170px)">
+  <div class="sec-top"><h2 class="rv">Womit ich<br><span class="mute">arbeite.</span></h2></div>
   <div class="cols">
-    <div class="card rv"><h3>Software</h3><p>Next.js, React, TypeScript, UX/UI-Design und App-Store-Releases.</p></div>
-    <div class="card rv d1"><h3>KI-Workflows</h3><p>Claude und weitere KI-Werkzeuge gezielt für Konzeption, Entwicklung und Umsetzung.</p></div>
-    <div class="card rv d2"><h3>Business</h3><p>Controlling, Marketing, Marktanalyse – und der Blick fürs Unternehmerische.</p></div>
-    <div class="card rv d3"><h3>Sprachen</h3><p>Deutsch (Muttersprache), Englisch (B2), Französisch (A2).</p></div>
+    <div class="rv"><span class="mono mute">01</span><h3>Software</h3><p>Next.js, React, TypeScript, UX/UI-Design und App-Store-Releases.</p></div>
+    <div class="rv d1"><span class="mono mute">02</span><h3>KI-Workflows</h3><p>Claude und weitere KI-Werkzeuge gezielt für Konzeption, Entwicklung und Umsetzung.</p></div>
+    <div class="rv d2"><span class="mono mute">03</span><h3>Business</h3><p>Controlling, Marketing, Marktanalyse – und der Blick fürs Unternehmerische.</p></div>
+    <div class="rv d3"><span class="mono mute">04</span><h3>Sprachen</h3><p>Deutsch (Muttersprache), Englisch (B2), Französisch (A2).</p></div>
   </div>
-</div></section>'''
+</section>'''
 
-CONTACT = '''<div class="page-head"><div class="wrap"><p class="eyebrow">Kontakt</p><h1>Schreib <em>mir.</em></h1><p class="lead">Eine Idee, ein Projekt, ein Bild als Auftragsarbeit oder einfach Hallo – ich antworte in der Regel innerhalb eines Tages.</p></div></div>
-<section style="padding-top:0"><div class="wrap contact">
+CONTACT = head('Kontakt', 'Schreib mir', 'Eine Idee, ein Projekt, ein Bild als Auftragsarbeit oder einfach Hallo – ich antworte meist innerhalb eines Tages.') + '''
+<section class="wrap contact">
   <div class="rv">
-    <ul class="facts" style="margin-top:0"><li>E-Mail<span><a class="link" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></span></li><li>Ort<span>Kriftel bei Frankfurt</span></li><li>Kunst<span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></span></li></ul>
-    <div class="pic" style="border-radius:22px;overflow:hidden;aspect-ratio:4/3;margin-top:10px"><img src="img/art-graffiti.jpg" alt="Graffiti-Gemälde" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+    <p class="mono mute">(E-Mail)</p>
+    <a class="big-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a>
+    <div class="info mono"><div><span class="mute">Ort</span><span>Kriftel bei Frankfurt</span></div><div><span class="mute">Kunst</span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></div><div><span class="mute">Zeit</span><span id="clock">--:--</span></div></div>
   </div>
   <form id="contact-form" class="rv d1" action="https://formspree.io/f/mrerobrq" method="POST">
     <label>Name<input name="name" autocomplete="name" required></label>
@@ -178,22 +201,22 @@ CONTACT = '''<div class="page-head"><div class="wrap"><p class="eyebrow">Kontakt
     <label>Nachricht<textarea name="message" required></textarea></label>
     <input type="hidden" name="_subject" value="Neue Nachricht über braxdesign.de">
     <label class="check"><input type="checkbox" required><span>Ich habe die <a class="link" href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Beantwortung verarbeitet werden.</span></label>
-    <button class="btn" type="submit">Nachricht senden <span class="arr">→</span></button>
+    <button type="submit">Nachricht senden →</button>
     <p class="form-msg" aria-live="polite"></p>
   </form>
-</div></section>'''
+</section>'''
 
-def legal_body(f, eyebrow, h1):
+def legal_body(f, title):
     s = open(f, encoding='utf-8').read()
     m = re.search(r'<div class="lp2">(.*?)<div style="margin-top:3\.5rem">', s, re.S)
     inner = m.group(1) if m else re.search(r'<div class="legal">(.*?)</div>\s*</main>', s, re.S).group(1)
     inner = inner.replace('MPDesign', 'brax design').replace('style="color:#1d1d1f;font-weight:500"', '')
-    return f'<div class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1></div></div>\n<div class="legal">{inner}</div>'
+    return f'<header class="ph wrap"><p class="mono">(Rechtliches)</p><h1 class="giant" style="font-size:clamp(64px,11vw,180px)"><span class="ln"><span>{title}</span></span></h1></header>\n<div class="legal">{inner}</div>'
 
 def redirect(to):
     return f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={to}"><link rel="canonical" href="https://braxdesign.de/{to}"><a href="{to}">Weiter</a>\n'
 
-legal = {f: legal_body(f, e, h) for f, e, h in [('impressum.html', 'Rechtliches', 'Impressum'), ('datenschutz.html', 'Rechtliches', 'Datenschutz'), ('agb.html', 'Rechtliches', 'AGB')]}
+legal = {f: legal_body(f, t) for f, t in [('impressum.html', 'Impressum'), ('datenschutz.html', 'Datenschutz'), ('agb.html', 'AGB')]}
 D = 'Max Pörtner – Softwareentwickler, Künstler und Webdesigner aus Kriftel bei Frankfurt. Projekte: nuvalu, UniCockpit, Knowy und Braxart.'
 out = {
   'index.html': page('index.html', 'brax design – Max Pörtner', D, HOME),

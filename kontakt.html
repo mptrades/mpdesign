@@ -8,23 +8,29 @@
 <meta property="og:title" content="Kontakt – brax design">
 <meta property="og:description" content="Schreib Max Pörtner – für Projekte, Auftragsarbeiten oder einfach Hallo.">
 <meta property="og:image" content="https://braxdesign.de/img/og.jpg">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#eeede8">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
-<header class="nav"><div class="wrap">
+<header class="nav">
   <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="692" height="174"></a>
   <nav aria-label="Hauptmenü"><ul><li><a href="projekte.html">Projekte</a></li><li><a href="index.html#kunst">Kunst</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="kontakt.html" aria-current=page>Kontakt</a></li></ul></nav>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
-</div></header>
+</header>
 <main>
-<div class="page-head"><div class="wrap"><p class="eyebrow">Kontakt</p><h1>Schreib <em>mir.</em></h1><p class="lead">Eine Idee, ein Projekt, ein Bild als Auftragsarbeit oder einfach Hallo – ich antworte in der Regel innerhalb eines Tages.</p></div></div>
-<section style="padding-top:0"><div class="wrap contact">
+<header class="ph wrap">
+  <p class="mono fade">(Kontakt)</p>
+  <h1 class="giant"><span class="ln"><span>Schreib mir</span></span></h1>
+  <div class="ph-row fade"><p class="lead">Eine Idee, ein Projekt, ein Bild als Auftragsarbeit oder einfach Hallo – ich antworte meist innerhalb eines Tages.</p></div>
+</header>
+<section class="wrap contact">
   <div class="rv">
-    <ul class="facts" style="margin-top:0"><li>E-Mail<span><a class="link" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></span></li><li>Ort<span>Kriftel bei Frankfurt</span></li><li>Kunst<span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></span></li></ul>
-    <div class="pic" style="border-radius:22px;overflow:hidden;aspect-ratio:4/3;margin-top:10px"><img src="img/art-graffiti.jpg" alt="Graffiti-Gemälde" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+    <p class="mono mute">(E-Mail)</p>
+    <a class="big-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a>
+    <div class="info mono"><div><span class="mute">Ort</span><span>Kriftel bei Frankfurt</span></div><div><span class="mute">Kunst</span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></div><div><span class="mute">Zeit</span><span id="clock">--:--</span></div></div>
   </div>
   <form id="contact-form" class="rv d1" action="https://formspree.io/f/mrerobrq" method="POST">
     <label>Name<input name="name" autocomplete="name" required></label>
@@ -32,24 +38,25 @@
     <label>Nachricht<textarea name="message" required></textarea></label>
     <input type="hidden" name="_subject" value="Neue Nachricht über braxdesign.de">
     <label class="check"><input type="checkbox" required><span>Ich habe die <a class="link" href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Beantwortung verarbeitet werden.</span></label>
-    <button class="btn" type="submit">Nachricht senden <span class="arr">→</span></button>
+    <button type="submit">Nachricht senden →</button>
     <p class="form-msg" aria-live="polite"></p>
   </form>
-</div></section>
+</section>
 </main>
-<footer>
+<footer data-p="end">
   <div class="wrap">
-    <p class="big rv">Lass uns etwas<br><em>bauen.</em></p>
-    <a class="mail rv d1" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com ↗</a>
+    <p class="mono" style="color:var(--mint)">(Kontakt)</p>
+    <a class="foot-cta" href="kontakt.html">Lass uns reden <span class="arr">→</span></a>
     <div class="foot-grid">
-      <div><img class="foot-logo" src="img/logo.png" alt="brax design" width="692" height="174"><p>Software, Kunst und Web von Max Pörtner – aus Kriftel bei Frankfurt.</p></div>
+      <div><b>E-Mail</b><a class="foot-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></div>
       <div><b>Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="kontakt.html">Kontakt</a></div>
       <div><b>Projekte</b><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a><a href="https://braxart23.com" target="_blank" rel="noopener">Braxart</a></div>
       <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
     </div>
-    <div class="copy"><span>© 2026 brax design · Max Pörtner</span><span>Gestaltet und entwickelt in Kriftel.</span></div>
   </div>
+  <div class="foot-word" aria-hidden="true">brax design</div>
+  <div class="copy mono"><span>© 2026 brax design · Max Pörtner</span><span>Kriftel bei Frankfurt</span></div>
 </footer>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>
