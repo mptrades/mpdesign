@@ -2,7 +2,7 @@
 (Files starting with "_" are not published by GitHub Pages.)"""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-V = '11'  # bump to bust browser caches after CSS/JS changes
+V = '12'  # bump to bust browser caches after CSS/JS changes
 
 NAV = [('projekte.html', 'Projekte'), ('index.html#kunst', 'Kunst'), ('ueber.html', 'Über mich'), ('kontakt.html', 'Kontakt')]
 
@@ -90,7 +90,7 @@ HOME = f'''<section class="hero" data-p="top">
 
 <section class="statement wrap" data-p>
   <p class="mono mute">(Über mich)</p>
-  <p class="words">Ich studiere Digital Business Management, arbeite als Junior Consultant und baue eigene Produkte. Am liebsten Dinge, die man benutzen, anfassen oder an die Wand hängen kann.</p>
+  <p class="words">Ich baue eigene Produkte – am liebsten Dinge, die man benutzen, anfassen oder an die Wand hängen kann.</p>
 </section>
 
 <section class="hscroll" id="arbeiten" data-p="pin" style="--n:4">
@@ -152,30 +152,19 @@ PROJ_PAGE = head('Projekte', 'Arbeiten', 'Eigene Produkte, eigene Kunst und Webs
   <div class="rows">{''.join(f'<a class="row rv" href="{u}" target="_blank" rel="noopener"><span class="mono">0{i}</span><h3>{n}</h3><p class="mono">{d} ↗</p></a>' for i, (n, d, u) in enumerate(CONCEPTS, 1))}</div>
 </section>'''
 
-TL = [('seit 2026', 'Junior Consultant', 'IT-Beratung – Mitarbeit an digitalen Lösungen sowie Marketing- und IT-Konzepten.'),
-      ('2026 – 2029', 'B.A. Digital Business Management', 'Hochschule RheinMain, Wiesbaden.'),
-      ('2024 – 2026', 'nuvalu, UniCockpit, Knowy', 'Eigene Software-Produkte: Konzeption, Design, Entwicklung, Release und Marketing – von der Investmentsoftware bis zur App im App Store.'),
-      ('Praktika', 'Architektur & Grafikdesign', 'Zwei Blicke darauf, wie Gestaltung im echten Auftrag funktioniert.'),
-      ('seit 2022', 'Finanzmärkte & Trading', 'Marktanalyse und eigene Handelsansätze.'),
-      ('laufend', 'Braxart', 'Verkauf eigener Kunstwerke und Teilnahme an Ausstellungen.')]
-
-ABOUT = head('Über mich', 'Hi, ich bin Max', 'Student, Junior Consultant, Entwickler und Maler – aus Kriftel bei Frankfurt.') + f'''
+ABOUT = head('Über mich', 'Hi, ich bin Max', 'Entwickler, Maler und Webdesigner aus dem Raum Frankfurt.') + f'''
 <section class="statement wrap me-row" data-p style="padding-top:40px">
   <div class="me rv"><img src="img/max.jpg" alt="Max Pörtner" width="640" height="640"></div>
   <p class="words">Ich baue Produkte, die ich selbst gern benutzen würde. Wenn ich nicht code, male ich. Und dazwischen schaue ich auf die Märkte.</p>
 </section>
-<section class="grow" data-p style="padding-bottom:0"><div class="grow-img"><img src="img/skyline.jpg" alt="Frankfurter Skyline" loading="lazy"></div></section>
-<section class="sec wrap">
-  <div class="sec-top"><h2 class="rv">Bisher.</h2><p class="mono mute rv d1">(Werdegang)</p></div>
-  <div class="rows tl">{''.join(f'<div class="row rv"><time>{t}</time><h3>{h}</h3><p>{p}</p></div>' for t, h, p in TL)}</div>
-</section>
+<section class="grow" data-p><div class="grow-img"><img src="img/skyline.jpg" alt="Frankfurter Skyline" loading="lazy"></div></section>
 <section class="wrap" style="padding-bottom:clamp(90px,12vw,170px)">
   <div class="sec-top"><h2 class="rv">Womit ich<br><span class="mute">arbeite.</span></h2></div>
   <div class="cols">
     <div class="rv"><span class="mono mute">01</span><h3>Software</h3><p>Next.js, React, TypeScript, UX/UI-Design und App-Store-Releases.</p></div>
     <div class="rv d1"><span class="mono mute">02</span><h3>KI-Workflows</h3><p>Claude und weitere KI-Werkzeuge gezielt für Konzeption, Entwicklung und Umsetzung.</p></div>
-    <div class="rv d2"><span class="mono mute">03</span><h3>Business</h3><p>Controlling, Marketing, Marktanalyse – und der Blick fürs Unternehmerische.</p></div>
-    <div class="rv d3"><span class="mono mute">04</span><h3>Sprachen</h3><p>Deutsch (Muttersprache), Englisch (B2), Französisch (A2).</p></div>
+    <div class="rv d2"><span class="mono mute">03</span><h3>Design</h3><p>Websites, Markenauftritte und UX/UI – ruhig, schnell und passend zur Sache.</p></div>
+    <div class="rv d3"><span class="mono mute">04</span><h3>Kunst</h3><p>Pop Art und Graffiti auf Leinwand unter dem Namen Braxart.</p></div>
   </div>
 </section>'''
 
@@ -213,7 +202,7 @@ D = 'Max Pörtner – Softwareentwickler, Künstler und Webdesigner aus Kriftel 
 out = {
   'index.html': page('index.html', 'brax design – Max Pörtner', D, HOME, '<div class="intro" aria-hidden="true"><div class="intro-in"><img class="i-mark" src="img/logo-mark.webp" alt=""><img class="i-word" src="img/wordmark.png" alt=""></div></div>\n'),
   'projekte.html': page('projekte.html', 'Projekte – brax design', 'nuvalu, UniCockpit, Knowy, Braxart und Website-Entwürfe von Max Pörtner.', PROJ_PAGE),
-  'ueber.html': page('ueber.html', 'Über mich – brax design', 'Werdegang, Studium und Werkzeuge von Max Pörtner.', ABOUT),
+  'ueber.html': page('ueber.html', 'Über mich – brax design', 'Wer hinter brax design steckt: Max Pörtner, Entwickler, Maler und Webdesigner.', ABOUT),
   'kontakt.html': page('kontakt.html', 'Kontakt – brax design', 'Schreib Max Pörtner – für Projekte, Auftragsarbeiten oder einfach Hallo.', CONTACT),
   'impressum.html': page('impressum.html', 'Impressum – brax design', 'Impressum von braxdesign.de', legal['impressum.html']),
   'datenschutz.html': page('datenschutz.html', 'Datenschutz – brax design', 'Datenschutzerklärung von braxdesign.de', legal['datenschutz.html']),
