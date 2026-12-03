@@ -2,7 +2,7 @@
 (Files starting with "_" are not published by GitHub Pages.)"""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-V = '9'  # bump to bust browser caches after CSS/JS changes
+V = '10'  # bump to bust browser caches after CSS/JS changes
 
 NAV = [('projekte.html', 'Projekte'), ('index.html#kunst', 'Kunst'), ('ueber.html', 'Über mich'), ('kontakt.html', 'Kontakt')]
 
@@ -28,7 +28,7 @@ def page(file, title, desc, body, intro=''):
 </head>
 <body>
 {intro}<header class="nav">
-  <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="692" height="174"></a>
+  <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="582" height="140"></a>
   <nav aria-label="Hauptmenü"><ul>{links}</ul></nav>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
 </header>
@@ -42,7 +42,7 @@ def page(file, title, desc, body, intro=''):
     <a class="foot-btn" href="kontakt.html"><span>Schreib<br>mir →</span></a>
   </div>
   <div class="foot-word" aria-hidden="true">brax design</div>
-  <div class="copy mono"><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></span><span>© 2026 Max Pörtner</span></div>
+  <div class="copy"><div><b class="mono">Kontakt</b><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><a href="kontakt.html">Kontaktformular</a></div><div><b class="mono">Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="index.html#kunst">Kunst</a></div><div><b class="mono">Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><p class="mono">© 2026 Max Pörtner</p></div>
 </footer></div>
 <script src="main.js?v={V}" defer></script>
 </body>
@@ -81,8 +81,7 @@ HOME = f'''<section class="hero" data-p="top">
   <div class="hero-top wrap mono fade"><span>Max Pörtner — brax design</span><span>Kriftel, DE · <span id="clock">--:--</span></span></div>
   <div class="hero-mid wrap">
     <div class="hero-txt fade"><p class="hero-lead">Ich entwickle Software, male Bilder und gestalte Websites. brax design ist das Dach darüber.</p><p class="mono mute">Software · Kunst · Web</p></div>
-    <div class="b3d" aria-hidden="true"><div class="b3d-tilt"><div class="b3d-obj"><img src="img/logo-mark.png" alt="" style="--z:0"><img src="img/logo-mark.png" alt="" style="--z:1"><img src="img/logo-mark.png" alt="" style="--z:2"><img src="img/logo-mark.png" alt="" style="--z:3"><img src="img/logo-mark.png" alt="" style="--z:4"><img src="img/logo-mark.png" alt="" style="--z:5"><img src="img/logo-mark.png" alt="" style="--z:6"><img src="img/logo-mark.png" alt="" style="--z:7"><img src="img/logo-mark.png" alt="" style="--z:8"><img src="img/logo-mark.png" alt="" style="--z:9"><img src="img/logo-mark.png" alt="" style="--z:10"><img src="img/logo-mark.png" alt="" style="--z:11"><img src="img/logo-mark.png" alt="" style="--z:12"><img src="img/logo-mark.png" alt="" style="--z:13"><img src="img/logo-mark.png" alt="" style="--z:14"><img src="img/logo-mark.png" alt="" style="--z:15"><img src="img/logo-mark.png" alt="" style="--z:16"><img src="img/logo-mark.png" alt="" style="--z:17"></div></div><div class="b3d-shadow"></div></div>
-    <a class="mono scroll-hint fade" href="#arbeiten">Scrollen <i></i></a>
+    <div class="b3d" aria-hidden="true"><div class="b3d-tilt"><div class="b3d-obj"><img src="img/logo-mark.webp" alt="" width="681" height="587"></div></div><div class="b3d-shadow"></div></div>
   </div>
   <h1 class="giant" aria-label="Max Pörtner"><span class="ln"><span>Max Pörtner</span></span></h1>
 </section>
@@ -136,8 +135,6 @@ HOME = f'''<section class="hero" data-p="top">
 </section>'''
 
 CONCEPTS = [('KÓKKOS', 'Café & Meze, Hofheim', 'https://mptrades.github.io/kokkos/'),
-            ('Fahrpraxis', 'Fahrschule, Kriftel', 'https://mptrades.github.io/fahrpraxiskriftel/'),
-            ('Alpin Basis', 'Ski & Bergsport, Frankfurt', 'https://mptrades.github.io/Alpin-Basis/'),
             ('Kizushi', 'Asian Fusion, Hofheim', 'https://mptrades.github.io/shushi/'),
             ('Vibez', 'Lounge, Kriftel', 'https://mptrades.github.io/vibez/')]
 
@@ -148,7 +145,7 @@ PJ = '\n'.join(f'''<article class="pj">
     <a class="pill" href="{url}" target="_blank" rel="noopener">{url.split('//')[1]} ↗</a></div>
 </article>''' for i, (name, cat, url, img, txt, tags) in enumerate(PROJECTS, 1))
 
-PROJ_PAGE = head('Projekte', 'Arbeiten', 'Eigene Produkte, eigene Kunst und Website-Entwürfe für Betriebe aus der Region.', '<span class="mono">(04 + 05)</span>') + f'''
+PROJ_PAGE = head('Projekte', 'Arbeiten', 'Eigene Produkte, eigene Kunst und Website-Entwürfe für Betriebe aus der Region.', '<span class="mono">(04 + 03)</span>') + f'''
 <section class="wrap">{PJ}</section>
 <section class="sec wrap">
   <div class="sec-top"><h2 class="rv">Web-Entwürfe für<br><span class="mute">lokale Betriebe.</span></h2><p class="lead rv d1">Konzepte, mit denen ich Gestaltung und Umsetzung für echte Branchen durchgespielt habe.</p></div>
@@ -215,7 +212,7 @@ def redirect(to):
 legal = {f: legal_body(f, t) for f, t in [('impressum.html', 'Impressum'), ('datenschutz.html', 'Datenschutz'), ('agb.html', 'AGB')]}
 D = 'Max Pörtner – Softwareentwickler, Künstler und Webdesigner aus Kriftel bei Frankfurt. Projekte: nuvalu, UniCockpit, Knowy und Braxart.'
 out = {
-  'index.html': page('index.html', 'brax design – Max Pörtner', D, HOME, '<div class="intro" aria-hidden="true"><div class="intro-in"><img class="i-mark" src="img/logo-mark.png" alt=""><img class="i-word" src="img/wordmark.png" alt=""></div></div>\n'),
+  'index.html': page('index.html', 'brax design – Max Pörtner', D, HOME, '<div class="intro" aria-hidden="true"><div class="intro-in"><img class="i-mark" src="img/logo-mark.webp" alt=""><img class="i-word" src="img/wordmark.png" alt=""></div></div>\n'),
   'projekte.html': page('projekte.html', 'Projekte – brax design', 'nuvalu, UniCockpit, Knowy, Braxart und Website-Entwürfe von Max Pörtner.', PROJ_PAGE),
   'ueber.html': page('ueber.html', 'Über mich – brax design', 'Werdegang, Studium und Werkzeuge von Max Pörtner.', ABOUT),
   'kontakt.html': page('kontakt.html', 'Kontakt – brax design', 'Schreib Max Pörtner – für Projekte, Auftragsarbeiten oder einfach Hallo.', CONTACT),
