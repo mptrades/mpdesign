@@ -2,7 +2,7 @@
 (Files starting with "_" are not published by GitHub Pages.)"""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-V = '8'  # bump to bust browser caches after CSS/JS changes
+V = '9'  # bump to bust browser caches after CSS/JS changes
 
 NAV = [('projekte.html', 'Projekte'), ('index.html#kunst', 'Kunst'), ('ueber.html', 'Über mich'), ('kontakt.html', 'Kontakt')]
 
@@ -19,8 +19,9 @@ def page(file, title, desc, body, intro=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://braxdesign.de/img/og.jpg">
 <meta name="theme-color" content="#eeede8">
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="icon" href="favicon.ico?v={V}" sizes="any">
+<link rel="icon" type="image/png" href="img/favicon.png?v={V}">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={V}">
 <script>if(sessionStorage.bx)document.documentElement.classList.add('seen');sessionStorage.bx=1</script>
@@ -34,14 +35,15 @@ def page(file, title, desc, body, intro=''):
 <main>
 {body}
 </main>
-<footer data-p="end">
-  <div class="wrap">
-    <p class="mono" style="color:var(--mint)">(Kontakt)</p>
-    <a class="foot-cta" href="kontakt.html">Lass uns reden <span class="arr">→</span></a>
+<div class="foot-wrap" data-p="end"><footer>
+  <div class="foot-top wrap mono"><span>(Kontakt)</span><span>Kriftel bei Frankfurt</span></div>
+  <div class="foot-main wrap">
+    <p class="foot-h">Lass uns etwas<br><span>zusammen bauen.</span></p>
+    <a class="foot-btn" href="kontakt.html"><span>Schreib<br>mir →</span></a>
   </div>
   <div class="foot-word" aria-hidden="true">brax design</div>
   <div class="copy mono"><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></span><span>© 2026 Max Pörtner</span></div>
-</footer>
+</footer></div>
 <script src="main.js?v={V}" defer></script>
 </body>
 </html>
@@ -77,14 +79,12 @@ CARDS = '\n'.join(f'''<a class="card" href="{url}" target="_blank" rel="noopener
 
 HOME = f'''<section class="hero" data-p="top">
   <div class="hero-top wrap mono fade"><span>Max Pörtner — brax design</span><span>Kriftel, DE · <span id="clock">--:--</span></span></div>
-  <div>
-    <h1 class="giant" aria-label="Max Pörtner"><span class="ln"><span>Max Pörtner</span></span></h1>
-    <div class="hero-bot wrap fade">
-      <p class="mono">Software<br>Kunst<br>Web</p>
-      <p class="hero-lead">Ich entwickle Software, male Bilder und gestalte Websites. brax design ist das Dach darüber.</p>
-      <a class="mono scroll-hint" href="#arbeiten">Scrollen <i></i></a>
-    </div>
+  <div class="hero-mid wrap">
+    <div class="hero-txt fade"><p class="hero-lead">Ich entwickle Software, male Bilder und gestalte Websites. brax design ist das Dach darüber.</p><p class="mono mute">Software · Kunst · Web</p></div>
+    <div class="b3d" aria-hidden="true"><div class="b3d-tilt"><div class="b3d-obj"><img src="img/logo-mark.png" alt="" style="--z:0"><img src="img/logo-mark.png" alt="" style="--z:1"><img src="img/logo-mark.png" alt="" style="--z:2"><img src="img/logo-mark.png" alt="" style="--z:3"><img src="img/logo-mark.png" alt="" style="--z:4"><img src="img/logo-mark.png" alt="" style="--z:5"><img src="img/logo-mark.png" alt="" style="--z:6"><img src="img/logo-mark.png" alt="" style="--z:7"><img src="img/logo-mark.png" alt="" style="--z:8"><img src="img/logo-mark.png" alt="" style="--z:9"><img src="img/logo-mark.png" alt="" style="--z:10"><img src="img/logo-mark.png" alt="" style="--z:11"><img src="img/logo-mark.png" alt="" style="--z:12"><img src="img/logo-mark.png" alt="" style="--z:13"><img src="img/logo-mark.png" alt="" style="--z:14"><img src="img/logo-mark.png" alt="" style="--z:15"><img src="img/logo-mark.png" alt="" style="--z:16"><img src="img/logo-mark.png" alt="" style="--z:17"></div></div><div class="b3d-shadow"></div></div>
+    <a class="mono scroll-hint fade" href="#arbeiten">Scrollen <i></i></a>
   </div>
+  <h1 class="giant" aria-label="Max Pörtner"><span class="ln"><span>Max Pörtner</span></span></h1>
 </section>
 
 <section class="strip" data-p aria-hidden="true"><div class="strip-row"><img src="img/inneryield.jpg" alt="" loading="lazy"><img src="img/a-marilyn.jpg" alt="" loading="lazy"><img src="img/unicockpit-banner.jpg" alt="" loading="lazy"><img src="img/a-money.jpg" alt="" loading="lazy"><img src="img/knowy.jpg" alt="" loading="lazy"><img src="img/a-watch.jpg" alt="" loading="lazy"><img src="img/braxart.jpg" alt="" loading="lazy"><img src="img/a-lv.jpg" alt="" loading="lazy"></div><div class="strip-row"><img src="img/a-anton.jpg" alt="" loading="lazy"><img src="img/unicockpit.jpg" alt="" loading="lazy"><img src="img/a-grin.jpg" alt="" loading="lazy"><img src="img/a-blue.jpg" alt="" loading="lazy"><img src="img/art-graffiti.jpg" alt="" loading="lazy"><img src="img/art-portrait.jpg" alt="" loading="lazy"><img src="img/a-fabulous.jpg" alt="" loading="lazy"><img src="img/art-dagobert.jpg" alt="" loading="lazy"></div></section>
@@ -114,9 +114,9 @@ HOME = f'''<section class="hero" data-p="top">
       <p>Leistungskurs Kunst, Praktikum in einer Grafikagentur – und seitdem eigene Bilder unter dem Namen Braxart, die verkauft und ausgestellt werden.</p>
       <a class="pill" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com ↗</a>
     </div>
-    <figure class="a1" style="--s:-80px"><img src="img/a-room.jpg" alt="Braxart-Gemälde im Wohnraum" loading="lazy"></figure>
-    <figure class="a2" style="--s:60px"><img src="img/a-vogue.jpg" alt="Pop-Art-Gemälde mit Freiheitsstatue" loading="lazy"></figure>
-    <figure class="a3" style="--s:-140px"><img src="img/a-red.jpg" alt="Pop-Art-Gemälde in Rot" loading="lazy"></figure>
+    <figure data-tilt class="a1" style="--s:-80px"><img src="img/a-room.jpg" alt="Braxart-Gemälde im Wohnraum" loading="lazy"></figure>
+    <figure data-tilt class="a2" style="--s:60px"><img src="img/a-vogue.jpg" alt="Pop-Art-Gemälde mit Freiheitsstatue" loading="lazy"></figure>
+    <figure data-tilt class="a3" style="--s:-140px"><img src="img/a-red.jpg" alt="Pop-Art-Gemälde in Rot" loading="lazy"></figure>
   </div>
 </section>
 
@@ -142,7 +142,7 @@ CONCEPTS = [('KÓKKOS', 'Café & Meze, Hofheim', 'https://mptrades.github.io/kok
             ('Vibez', 'Lounge, Kriftel', 'https://mptrades.github.io/vibez/')]
 
 PJ = '\n'.join(f'''<article class="pj">
-  <a class="clip" href="{url}" target="_blank" rel="noopener"><img src="{img}" alt="{name}" loading="lazy"></a>
+  <a class="clip" data-tilt href="{url}" target="_blank" rel="noopener"><img src="{img}" alt="{name}" loading="lazy"></a>
   <div class="pj-txt rv"><p class="mono mute">0{i} — {cat}</p><h2>{name}</h2><p>{txt}</p>
     <div class="tags">{''.join(f'<span>{t}</span>' for t in tags)}</div>
     <a class="pill" href="{url}" target="_blank" rel="noopener">{url.split('//')[1]} ↗</a></div>

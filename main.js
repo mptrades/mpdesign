@@ -22,7 +22,7 @@ $('.words').forEach(el => {
 });
 
 // --p: 0→1 while an element crosses the viewport; data-p="pin" = progress through a sticky section
-const els = [...$('[data-p]')];
+const els = [...$('[data-p]')], cards = [...$('.card:not(.card-end)')];
 const setShift = () => $('.hscroll').forEach(s => {
   const t = s.querySelector('.track');
   s.style.setProperty('--shift', Math.max(0, t.scrollWidth - innerWidth) + 'px');
@@ -41,12 +41,34 @@ function frame() {
       : (vh - r.top) / (vh + r.height);
     el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
   }
+  // coverflow: rotate project cards by their distance from the viewport centre
+  for (const c of cards) {
+    const r = c.getBoundingClientRect(), d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - innerWidth / 2) / innerWidth));
+    c.style.setProperty('--r', d.toFixed(3)); c.style.setProperty('--r2', Math.abs(d).toFixed(3));
+  }
 }
 let ticking = false;
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
 addEventListener('resize', () => { setShift(); frame(); });
 addEventListener('load', setShift);
 setShift(); frame();
+
+// 3D: global mouse position (--mx/--my) + per-element tilt (--rx/--ry)
+if (matchMedia('(pointer:fine)').matches) {
+  const root = document.documentElement.style;
+  addEventListener('pointermove', e => {
+    root.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+    root.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+  }, { passive: true });
+  $('[data-tilt]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', 0); el.style.setProperty('--ry', 0); });
+  });
+}
 
 // local time
 const clock = document.querySelector('#clock');
