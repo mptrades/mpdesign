@@ -1,4 +1,4 @@
-// nav, menu, reveals, scroll-linked progress (--p), cursor, clock, contact form
+// nav, menu, reveals, scroll-linked progress (--p), clock, contact form
 const $ = (s, r = document) => r.querySelectorAll(s);
 const nav = document.querySelector('.nav');
 let lastY = scrollY;
@@ -47,16 +47,6 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener('resize', () => { setShift(); frame(); });
 addEventListener('load', setShift);
 setShift(); frame();
-
-// cursor (fine pointers only)
-if (matchMedia('(pointer:fine)').matches) {
-  const c = document.createElement('div'); c.className = 'cursor'; document.body.append(c);
-  addEventListener('mousemove', e => { c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; });
-  addEventListener('mouseover', e => {
-    c.classList.toggle('view', !!e.target.closest('.card, .pj .clip'));
-    c.classList.toggle('hov', !!e.target.closest('a, button, input, textarea'));
-  });
-}
 
 // local time
 const clock = document.querySelector('#clock');

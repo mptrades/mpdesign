@@ -12,7 +12,8 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<script>if(sessionStorage.bx)document.documentElement.classList.add('seen');sessionStorage.bx=1</script>
 </head>
 <body>
 <header class="nav">
@@ -32,10 +33,11 @@
     <a class="big-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a>
     <div class="info mono"><div><span class="mute">Ort</span><span>Kriftel bei Frankfurt</span></div><div><span class="mute">Kunst</span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></div><div><span class="mute">Zeit</span><span id="clock">--:--</span></div></div>
   </div>
-  <form id="contact-form" class="rv d1" action="https://formspree.io/f/mrerobrq" method="POST">
-    <label>Name<input name="name" autocomplete="name" required></label>
-    <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
-    <label>Nachricht<textarea name="message" required></textarea></label>
+  <form id="contact-form" class="form-card rv d1" action="https://formspree.io/f/mrerobrq" method="POST">
+    <h2>Erzähl mir von <span style="color:var(--mint)">deiner Idee.</span></h2>
+    <div class="two"><label>Name<input name="name" autocomplete="name" placeholder="Dein Name" required></label>
+    <label>E-Mail<input name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required></label></div>
+    <label>Nachricht<textarea name="message" placeholder="Worum geht es?" required></textarea></label>
     <input type="hidden" name="_subject" value="Neue Nachricht über braxdesign.de">
     <label class="check"><input type="checkbox" required><span>Ich habe die <a class="link" href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Beantwortung verarbeitet werden.</span></label>
     <button type="submit">Nachricht senden →</button>
@@ -47,16 +49,10 @@
   <div class="wrap">
     <p class="mono" style="color:var(--mint)">(Kontakt)</p>
     <a class="foot-cta" href="kontakt.html">Lass uns reden <span class="arr">→</span></a>
-    <div class="foot-grid">
-      <div><b>E-Mail</b><a class="foot-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></div>
-      <div><b>Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="kontakt.html">Kontakt</a></div>
-      <div><b>Projekte</b><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a><a href="https://braxart23.com" target="_blank" rel="noopener">Braxart</a></div>
-      <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
-    </div>
   </div>
   <div class="foot-word" aria-hidden="true">brax design</div>
-  <div class="copy mono"><span>© 2026 brax design · Max Pörtner</span><span>Kriftel bei Frankfurt</span></div>
+  <div class="copy mono"><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></span><span>© 2026 Max Pörtner</span></div>
 </footer>
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>

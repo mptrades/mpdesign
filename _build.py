@@ -2,11 +2,11 @@
 (Files starting with "_" are not published by GitHub Pages.)"""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-V = '7'  # bump to bust browser caches after CSS/JS changes
+V = '8'  # bump to bust browser caches after CSS/JS changes
 
 NAV = [('projekte.html', 'Projekte'), ('index.html#kunst', 'Kunst'), ('ueber.html', 'Über mich'), ('kontakt.html', 'Kontakt')]
 
-def page(file, title, desc, body):
+def page(file, title, desc, body, intro=''):
     links = ''.join(f'<li><a href="{h}"{" aria-current=page" if h == file else ""}>{t}</a></li>' for h, t in NAV)
     return f'''<!doctype html>
 <html lang="de">
@@ -23,9 +23,10 @@ def page(file, title, desc, body):
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={V}">
+<script>if(sessionStorage.bx)document.documentElement.classList.add('seen');sessionStorage.bx=1</script>
 </head>
 <body>
-<header class="nav">
+{intro}<header class="nav">
   <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="692" height="174"></a>
   <nav aria-label="Hauptmenü"><ul>{links}</ul></nav>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
@@ -37,15 +38,9 @@ def page(file, title, desc, body):
   <div class="wrap">
     <p class="mono" style="color:var(--mint)">(Kontakt)</p>
     <a class="foot-cta" href="kontakt.html">Lass uns reden <span class="arr">→</span></a>
-    <div class="foot-grid">
-      <div><b>E-Mail</b><a class="foot-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></div>
-      <div><b>Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="kontakt.html">Kontakt</a></div>
-      <div><b>Projekte</b><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a><a href="https://braxart23.com" target="_blank" rel="noopener">Braxart</a></div>
-      <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
-    </div>
   </div>
   <div class="foot-word" aria-hidden="true">brax design</div>
-  <div class="copy mono"><span>© 2026 brax design · Max Pörtner</span><span>Kriftel bei Frankfurt</span></div>
+  <div class="copy mono"><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></span><span>© 2026 Max Pörtner</span></div>
 </footer>
 <script src="main.js?v={V}" defer></script>
 </body>
@@ -82,7 +77,6 @@ CARDS = '\n'.join(f'''<a class="card" href="{url}" target="_blank" rel="noopener
 
 HOME = f'''<section class="hero" data-p="top">
   <div class="hero-top wrap mono fade"><span>Max Pörtner — brax design</span><span>Kriftel, DE · <span id="clock">--:--</span></span></div>
-  <img class="hero-mark" src="img/logo-mark.png" alt="" width="295" height="255">
   <div>
     <h1 class="giant" aria-label="Max Pörtner"><span class="ln"><span>Max Pörtner</span></span></h1>
     <div class="hero-bot wrap fade">
@@ -93,7 +87,7 @@ HOME = f'''<section class="hero" data-p="top">
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq">{('<span>Software</span><span>Kunst</span><span>Webdesign</span><span>Apps</span>' * 4)}</div></div>
+<section class="strip" data-p aria-hidden="true"><div class="strip-row"><img src="img/inneryield.jpg" alt="" loading="lazy"><img src="img/a-marilyn.jpg" alt="" loading="lazy"><img src="img/unicockpit-banner.jpg" alt="" loading="lazy"><img src="img/a-money.jpg" alt="" loading="lazy"><img src="img/knowy.jpg" alt="" loading="lazy"><img src="img/a-watch.jpg" alt="" loading="lazy"><img src="img/braxart.jpg" alt="" loading="lazy"><img src="img/a-lv.jpg" alt="" loading="lazy"></div><div class="strip-row"><img src="img/a-anton.jpg" alt="" loading="lazy"><img src="img/unicockpit.jpg" alt="" loading="lazy"><img src="img/a-grin.jpg" alt="" loading="lazy"><img src="img/a-blue.jpg" alt="" loading="lazy"><img src="img/art-graffiti.jpg" alt="" loading="lazy"><img src="img/art-portrait.jpg" alt="" loading="lazy"><img src="img/a-fabulous.jpg" alt="" loading="lazy"><img src="img/art-dagobert.jpg" alt="" loading="lazy"></div></section>
 
 <section class="statement wrap" data-p>
   <p class="mono mute">(Über mich)</p>
@@ -120,9 +114,9 @@ HOME = f'''<section class="hero" data-p="top">
       <p>Leistungskurs Kunst, Praktikum in einer Grafikagentur – und seitdem eigene Bilder unter dem Namen Braxart, die verkauft und ausgestellt werden.</p>
       <a class="pill" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com ↗</a>
     </div>
-    <figure class="a1" style="--s:-80px"><img src="img/art-madelyn.jpg" alt="Gemälde Madelyn im Wohnraum" loading="lazy"><figcaption>Madelyn</figcaption></figure>
-    <figure class="a2" style="--s:60px"><img src="img/art-dagobert.jpg" alt="Pop-Art-Gemälde" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
-    <figure class="a3" style="--s:-140px"><img src="img/art-portrait.jpg" alt="Pop-Art-Porträt" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
+    <figure class="a1" style="--s:-80px"><img src="img/a-room.jpg" alt="Braxart-Gemälde im Wohnraum" loading="lazy"></figure>
+    <figure class="a2" style="--s:60px"><img src="img/a-vogue.jpg" alt="Pop-Art-Gemälde mit Freiheitsstatue" loading="lazy"></figure>
+    <figure class="a3" style="--s:-140px"><img src="img/a-red.jpg" alt="Pop-Art-Gemälde in Rot" loading="lazy"></figure>
   </div>
 </section>
 
@@ -170,7 +164,8 @@ TL = [('seit Okt. 2026', 'Junior Consultant · wi3-consulting', 'IT & Controllin
       ('laufend', 'Braxart', 'Verkauf eigener Kunstwerke und Teilnahme an Ausstellungen.')]
 
 ABOUT = head('Über mich', 'Hi, ich bin Max', 'Student, Junior Consultant, Entwickler und Maler – aus Kriftel bei Frankfurt.') + f'''
-<section class="statement wrap" data-p style="padding-top:40px">
+<section class="statement wrap me-row" data-p style="padding-top:40px">
+  <div class="me rv"><img src="img/max.jpg" alt="Max Pörtner" width="640" height="640"></div>
   <p class="words">Ich baue Produkte, die ich selbst gern benutzen würde. Wenn ich nicht code, male ich. Und dazwischen schaue ich auf die Märkte.</p>
 </section>
 <section class="grow" data-p style="padding-bottom:0"><div class="grow-img"><img src="img/skyline.jpg" alt="Frankfurter Skyline" loading="lazy"></div></section>
@@ -195,10 +190,11 @@ CONTACT = head('Kontakt', 'Schreib mir', 'Eine Idee, ein Projekt, ein Bild als A
     <a class="big-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a>
     <div class="info mono"><div><span class="mute">Ort</span><span>Kriftel bei Frankfurt</span></div><div><span class="mute">Kunst</span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></div><div><span class="mute">Zeit</span><span id="clock">--:--</span></div></div>
   </div>
-  <form id="contact-form" class="rv d1" action="https://formspree.io/f/mrerobrq" method="POST">
-    <label>Name<input name="name" autocomplete="name" required></label>
-    <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
-    <label>Nachricht<textarea name="message" required></textarea></label>
+  <form id="contact-form" class="form-card rv d1" action="https://formspree.io/f/mrerobrq" method="POST">
+    <h2>Erzähl mir von <span style="color:var(--mint)">deiner Idee.</span></h2>
+    <div class="two"><label>Name<input name="name" autocomplete="name" placeholder="Dein Name" required></label>
+    <label>E-Mail<input name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required></label></div>
+    <label>Nachricht<textarea name="message" placeholder="Worum geht es?" required></textarea></label>
     <input type="hidden" name="_subject" value="Neue Nachricht über braxdesign.de">
     <label class="check"><input type="checkbox" required><span>Ich habe die <a class="link" href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Beantwortung verarbeitet werden.</span></label>
     <button type="submit">Nachricht senden →</button>
@@ -219,7 +215,7 @@ def redirect(to):
 legal = {f: legal_body(f, t) for f, t in [('impressum.html', 'Impressum'), ('datenschutz.html', 'Datenschutz'), ('agb.html', 'AGB')]}
 D = 'Max Pörtner – Softwareentwickler, Künstler und Webdesigner aus Kriftel bei Frankfurt. Projekte: nuvalu, UniCockpit, Knowy und Braxart.'
 out = {
-  'index.html': page('index.html', 'brax design – Max Pörtner', D, HOME),
+  'index.html': page('index.html', 'brax design – Max Pörtner', D, HOME, '<div class="intro" aria-hidden="true"><div class="intro-in"><img class="i-mark" src="img/logo-mark.png" alt=""><img class="i-word" src="img/wordmark.png" alt=""></div></div>\n'),
   'projekte.html': page('projekte.html', 'Projekte – brax design', 'nuvalu, UniCockpit, Knowy, Braxart und Website-Entwürfe von Max Pörtner.', PROJ_PAGE),
   'ueber.html': page('ueber.html', 'Über mich – brax design', 'Werdegang, Studium und Werkzeuge von Max Pörtner.', ABOUT),
   'kontakt.html': page('kontakt.html', 'Kontakt – brax design', 'Schreib Max Pörtner – für Projekte, Auftragsarbeiten oder einfach Hallo.', CONTACT),

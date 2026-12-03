@@ -12,9 +12,11 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<script>if(sessionStorage.bx)document.documentElement.classList.add('seen');sessionStorage.bx=1</script>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="intro-in"><img class="i-mark" src="img/logo-mark.png" alt=""><img class="i-word" src="img/wordmark.png" alt=""></div></div>
 <header class="nav">
   <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="692" height="174"></a>
   <nav aria-label="Hauptmenü"><ul><li><a href="projekte.html">Projekte</a></li><li><a href="index.html#kunst">Kunst</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
@@ -23,7 +25,6 @@
 <main>
 <section class="hero" data-p="top">
   <div class="hero-top wrap mono fade"><span>Max Pörtner — brax design</span><span>Kriftel, DE · <span id="clock">--:--</span></span></div>
-  <img class="hero-mark" src="img/logo-mark.png" alt="" width="295" height="255">
   <div>
     <h1 class="giant" aria-label="Max Pörtner"><span class="ln"><span>Max Pörtner</span></span></h1>
     <div class="hero-bot wrap fade">
@@ -34,7 +35,7 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq"><span>Software</span><span>Kunst</span><span>Webdesign</span><span>Apps</span><span>Software</span><span>Kunst</span><span>Webdesign</span><span>Apps</span><span>Software</span><span>Kunst</span><span>Webdesign</span><span>Apps</span><span>Software</span><span>Kunst</span><span>Webdesign</span><span>Apps</span></div></div>
+<section class="strip" data-p aria-hidden="true"><div class="strip-row"><img src="img/inneryield.jpg" alt="" loading="lazy"><img src="img/a-marilyn.jpg" alt="" loading="lazy"><img src="img/unicockpit-banner.jpg" alt="" loading="lazy"><img src="img/a-money.jpg" alt="" loading="lazy"><img src="img/knowy.jpg" alt="" loading="lazy"><img src="img/a-watch.jpg" alt="" loading="lazy"><img src="img/braxart.jpg" alt="" loading="lazy"><img src="img/a-lv.jpg" alt="" loading="lazy"></div><div class="strip-row"><img src="img/a-anton.jpg" alt="" loading="lazy"><img src="img/unicockpit.jpg" alt="" loading="lazy"><img src="img/a-grin.jpg" alt="" loading="lazy"><img src="img/a-blue.jpg" alt="" loading="lazy"><img src="img/art-graffiti.jpg" alt="" loading="lazy"><img src="img/art-portrait.jpg" alt="" loading="lazy"><img src="img/a-fabulous.jpg" alt="" loading="lazy"><img src="img/art-dagobert.jpg" alt="" loading="lazy"></div></section>
 
 <section class="statement wrap" data-p>
   <p class="mono mute">(Über mich)</p>
@@ -80,9 +81,9 @@
       <p>Leistungskurs Kunst, Praktikum in einer Grafikagentur – und seitdem eigene Bilder unter dem Namen Braxart, die verkauft und ausgestellt werden.</p>
       <a class="pill" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com ↗</a>
     </div>
-    <figure class="a1" style="--s:-80px"><img src="img/art-madelyn.jpg" alt="Gemälde Madelyn im Wohnraum" loading="lazy"><figcaption>Madelyn</figcaption></figure>
-    <figure class="a2" style="--s:60px"><img src="img/art-dagobert.jpg" alt="Pop-Art-Gemälde" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
-    <figure class="a3" style="--s:-140px"><img src="img/art-portrait.jpg" alt="Pop-Art-Porträt" loading="lazy"><figcaption>Braxart · Original</figcaption></figure>
+    <figure class="a1" style="--s:-80px"><img src="img/a-room.jpg" alt="Braxart-Gemälde im Wohnraum" loading="lazy"></figure>
+    <figure class="a2" style="--s:60px"><img src="img/a-vogue.jpg" alt="Pop-Art-Gemälde mit Freiheitsstatue" loading="lazy"></figure>
+    <figure class="a3" style="--s:-140px"><img src="img/a-red.jpg" alt="Pop-Art-Gemälde in Rot" loading="lazy"></figure>
   </div>
 </section>
 
@@ -105,16 +106,10 @@
   <div class="wrap">
     <p class="mono" style="color:var(--mint)">(Kontakt)</p>
     <a class="foot-cta" href="kontakt.html">Lass uns reden <span class="arr">→</span></a>
-    <div class="foot-grid">
-      <div><b>E-Mail</b><a class="foot-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a></div>
-      <div><b>Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="kontakt.html">Kontakt</a></div>
-      <div><b>Projekte</b><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a><a href="https://braxart23.com" target="_blank" rel="noopener">Braxart</a></div>
-      <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
-    </div>
   </div>
   <div class="foot-word" aria-hidden="true">brax design</div>
-  <div class="copy mono"><span>© 2026 brax design · Max Pörtner</span><span>Kriftel bei Frankfurt</span></div>
+  <div class="copy mono"><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></span><span>© 2026 Max Pörtner</span></div>
 </footer>
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>
