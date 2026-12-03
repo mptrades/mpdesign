@@ -2,7 +2,7 @@
 (Files starting with "_" are not published by GitHub Pages.)"""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-V = '10'  # bump to bust browser caches after CSS/JS changes
+V = '11'  # bump to bust browser caches after CSS/JS changes
 
 NAV = [('projekte.html', 'Projekte'), ('index.html#kunst', 'Kunst'), ('ueber.html', 'Über mich'), ('kontakt.html', 'Kontakt')]
 
@@ -131,7 +131,7 @@ HOME = f'''<section class="hero" data-p="top">
 <section class="grow" data-p>
   <div class="grow-img"><img src="img/skyline.jpg" alt="Frankfurter Skyline im Abendlicht" loading="lazy"></div>
   <div class="grow-txt wrap"><h2 class="rv">Zwischen Code, Leinwand <span class="mute">und Finanzmarkt.</span></h2>
-    <div class="rv d1"><p class="lead" style="margin-bottom:28px">Studium an der Hochschule RheinMain, Beratung bei wi3-consulting und seit 2022 an den Finanzmärkten. Zu Hause in Kriftel bei Frankfurt.</p><a class="pill" href="ueber.html">Mehr über mich →</a></div></div>
+    <div class="rv d1"><p class="lead" style="margin-bottom:28px">Studium, Beratung und ein Faible für Märkte – aus dem Raum Frankfurt.</p><a class="pill" href="ueber.html">Mehr über mich →</a></div></div>
 </section>'''
 
 CONCEPTS = [('KÓKKOS', 'Café & Meze, Hofheim', 'https://mptrades.github.io/kokkos/'),
@@ -152,12 +152,11 @@ PROJ_PAGE = head('Projekte', 'Arbeiten', 'Eigene Produkte, eigene Kunst und Webs
   <div class="rows">{''.join(f'<a class="row rv" href="{u}" target="_blank" rel="noopener"><span class="mono">0{i}</span><h3>{n}</h3><p class="mono">{d} ↗</p></a>' for i, (n, d, u) in enumerate(CONCEPTS, 1))}</div>
 </section>'''
 
-TL = [('seit Okt. 2026', 'Junior Consultant · wi3-consulting', 'IT & Controlling / Marketing – Mitarbeit an Beratungsprojekten, digitalen Lösungen sowie Marketing- und IT-Konzepten.'),
+TL = [('seit 2026', 'Junior Consultant', 'IT-Beratung – Mitarbeit an digitalen Lösungen sowie Marketing- und IT-Konzepten.'),
       ('2026 – 2029', 'B.A. Digital Business Management', 'Hochschule RheinMain, Wiesbaden.'),
       ('2024 – 2026', 'nuvalu, UniCockpit, Knowy', 'Eigene Software-Produkte: Konzeption, Design, Entwicklung, Release und Marketing – von der Investmentsoftware bis zur App im App Store.'),
-      ('Abitur 2026', 'Main-Taunus-Schule, Hofheim', 'Leistungskurse Kunst und Englisch, Neigungskurs Mathematik.'),
-      ('Praktika', 'Bieker AG · Gravhics', 'Architekturbüro und Grafikdesign-Agentur – zwei Blicke darauf, wie Gestaltung im echten Auftrag funktioniert.'),
-      ('seit 2022', 'Finanzmärkte & Trading', 'Marktanalyse und eigene Handelsansätze, inklusive Prop-Trading mit bestandenen Evaluierungen und realisierten Auszahlungen.'),
+      ('Praktika', 'Architektur & Grafikdesign', 'Zwei Blicke darauf, wie Gestaltung im echten Auftrag funktioniert.'),
+      ('seit 2022', 'Finanzmärkte & Trading', 'Marktanalyse und eigene Handelsansätze.'),
       ('laufend', 'Braxart', 'Verkauf eigener Kunstwerke und Teilnahme an Ausstellungen.')]
 
 ABOUT = head('Über mich', 'Hi, ich bin Max', 'Student, Junior Consultant, Entwickler und Maler – aus Kriftel bei Frankfurt.') + f'''
