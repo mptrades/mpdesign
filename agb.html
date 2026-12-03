@@ -1,283 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>AGB – MPDesign</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5257'/%3E%3Crect x='7' y='9' width='18' height='14' rx='3' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 13h18' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='22' cy='20' r='3' fill='%233fb8a8'/%3E%3C/svg%3E">
-
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{padding-top:64px;background:#ffffff;color:#1d1d1f;font-family:'Inter',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
-:root{--b:rgba(0,0,0,.07);--muted:#6e6e73;--accent:#0f5257;--s1:#f5f5f7;--s2:#f2f2f4}
-nav{position:fixed;top:0;z-index:500;height:64px;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.97);border-bottom:1px solid var(--b)}
-.nav-logo{font-family:'Inter',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.03em;color:#1d1d1f;text-decoration:none}
-.nav-logo span{color:var(--accent)}
-.nav-links{list-style:none;display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fafafa;border-bottom:1px solid var(--b);padding:1rem 0;z-index:499}
-.nav-links.open{display:flex}
-.nav-links li{width:100%}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;display:block;padding:.85rem 2rem;transition:color .2s,background .2s;border-left:3px solid transparent}
-.nav-links a:hover{color:#1d1d1f;background:rgba(0,0,0,.04);border-left-color:var(--accent)}
-.nav-cta{background:var(--accent);color:#ffffff;padding:.48rem 1.2rem;border-radius:100px;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;display:inline-flex;align-items:center}
-.burger{background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;z-index:600;margin-left:1rem}
-.burger span{display:block;width:24px;height:2px;background:#1d1d1f;transition:all .3s ease;transform-origin:center;border-radius:2px}
-.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
-.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.nav-right{display:flex;align-items:center;gap:.75rem}
-.lp2{padding:8rem 2.5rem 6rem;max-width:800px;margin:0 auto}
-.lp2 h1{font-family:'Inter',sans-serif;font-size:clamp(1.6rem,5vw,3.5rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem;word-break:break-word}
-.st{font-size:.78rem;color:var(--muted);letter-spacing:.08em;display:block;margin-bottom:3.5rem}
-.lp2 h2{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:700;margin:2.5rem 0 1rem}
-.lp2 h2::before{content:'// ';color:var(--accent)}
-.lp2 p,.lp2 li{color:var(--muted);font-size:.92rem;line-height:1.85;font-weight:300;margin-bottom:.75rem}
-.lp2 ul{padding-left:1.25rem;margin-bottom:.75rem}
-.lp2 li{margin-bottom:.4rem}
-.lp2 a{color:var(--accent);text-decoration:none}
-.lp2 a:hover{text-decoration:underline}
-.ldiv{height:1px;background:var(--b);margin:2.5rem 0}
-.btn-o{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.25rem;border-radius:100px;background:none;color:#1d1d1f;border:1px solid rgba(0,0,0,.13);font-family:'Inter',sans-serif;font-size:.82rem;font-weight:500;text-decoration:none;cursor:pointer;transition:all .2s}
-.btn-o:hover{border-color:rgba(0,0,0,.28);background:var(--s1)}
-footer{border-top:1px solid var(--b)}
-.fbot{padding:1.3rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;box-sizing:border-box;width:100%}
-.fbot p,.fbot a{color:var(--muted);font-size:.76rem;text-decoration:none}
-.fbot a:hover{color:#1d1d1f}
-.eye{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
-.eye::before{content:'';width:24px;height:1px;background:var(--muted)}
-.eye span{color:var(--muted);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
-@media(max-width:600px){.lp2{padding:5rem 1.25rem 4rem}nav{padding:0 1rem}}
-
-/* ── FOOTER CENTERING ── */
-footer{border-top:1px solid rgba(0,0,0,.07);width:100%;box-sizing:border-box}
-.footer-wrap{max-width:1200px;margin:0 auto;width:100%}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;
-  padding:4rem 2.5rem 3rem;border-bottom:1px solid rgba(0,0,0,.07);
-  box-sizing:border-box;width:100%}
-.footer-bottom{padding:1.3rem 2.5rem;display:flex;justify-content:space-between;
-  align-items:center;flex-wrap:wrap;gap:.75rem;box-sizing:border-box;width:100%}
-.footer-bottom p,.footer-bottom a{color:#6e6e73;font-size:.76rem;text-decoration:none;transition:color .2s}
-.footer-bottom a:hover{color:#1d1d1f}
-@media(max-width:860px){
-  .footer-grid{grid-template-columns:1fr 1fr!important;gap:2rem!important;padding:2.5rem 1.25rem!important}
-  .footer-bottom{padding:1rem 1.25rem!important;flex-direction:column!important;text-align:center!important;gap:.5rem!important}
-  .footer-bottom div{justify-content:center!important}
-}
-@media(max-width:500px){
-  .footer-grid{grid-template-columns:1fr!important}
-}
-</style>
-<link rel="stylesheet" href="theme.css?v=5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGB – brax design</title>
+<meta name="description" content="Allgemeine Geschäftsbedingungen von brax design">
+<meta property="og:title" content="AGB – brax design">
+<meta property="og:description" content="Allgemeine Geschäftsbedingungen von brax design">
+<meta property="og:image" content="https://braxdesign.de/img/og.jpg">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<style id="mobileFix">
-/* ══════════════════════════════════════════
-   DEFINITIVE MOBILE FIX – alle Seiten
-   ══════════════════════════════════════════ */
-
-/* 1. Prevent ALL horizontal scroll */
-html { overflow-x: hidden !important; }
-body { overflow-x: hidden !important; max-width: 100vw !important; }
-
-/* 2. Nav always fixed at top */
-nav { position: fixed !important; top: 0 !important; left: 0 !important;
-      right: 0 !important; z-index: 500 !important; }
-
-/* 3. Cookie banner never clipped */
-#cookieBanner {
-  position: fixed !important; z-index: 9999 !important;
-  left: 1rem !important; right: 1rem !important;
-  bottom: 1rem !important; width: auto !important;
-  transform: none !important; max-width: none !important;
-}
-
-/* 4. Iframes fill container properly */
-.pc-thumb {
-  width: 100% !important; height: 200px !important;
-  aspect-ratio: unset !important; overflow: hidden !important;
-  position: relative !important;
-}
-.pc-thumb iframe {
-  position: absolute !important; top: 0 !important; left: 0 !important;
-  width: 200% !important; height: 200% !important;
-  transform: scale(0.5) !important; transform-origin: top left !important;
-  border: none !important; pointer-events: none !important;
-}
-.proj-img-wrap { overflow: hidden !important; }
-.proj-img-wrap iframe {
-  width: 200% !important; height: 200% !important;
-  transform: scale(0.5) !important; transform-origin: top left !important;
-  border: none !important; pointer-events: none !important; display: block !important;
-}
-.pj-thumb { overflow: hidden !important; position: relative !important; }
-.pj-thumb iframe {
-  position: absolute !important; top: 0 !important; left: 0 !important;
-  width: 200% !important; height: 200% !important;
-  transform: scale(0.5) !important; transform-origin: top left !important;
-  border: none !important; pointer-events: none !important;
-}
-
-@media (max-width: 860px) {
-
-  /* ── PAGE HERO PADDING FIX (text not cut off) ── */
-  .ph, .page-hero {
-    padding-top: 3.5rem !important;
-    padding-bottom: 2.5rem !important;
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
-  }
-  .ph h1, .page-hero h1 {
-    font-size: clamp(2.2rem, 8vw, 3.5rem) !important;
-    margin-bottom: 1rem !important;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    padding: 3rem 1.25rem 3rem !important;
-    min-height: unset !important;
-  }
-  .hero h1 { font-size: clamp(2rem, 8vw, 3.5rem) !important; }
-  .hero-body { font-size: .9rem !important; max-width: 100% !important; }
-  .hero-btns {
-    flex-direction: column !important; width: 100% !important; gap: .75rem !important;
-  }
-  .hero-btns a { width: 100% !important; justify-content: center !important; }
-
-  /* ── ALL SECTION PADDING ── */
-  .sec, .section, .sdark, .section-dark,
-  .pricing-hero, .legal-page, .lp2, .page {
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
-  }
-
-  /* ── GRIDS → 1 COLUMN ── */
-  .about-g, .lg, .pg, .pc2, .plans, .card-grid, .portfolio-grid,
-  .price-cards, .contact-grid, .cg, .features-grid, .info-row,
-  .proc, .process-grid, .fi {
-    grid-template-columns: 1fr !important;
-  }
-
-  /* All inline grid → 1 col */
-  [style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
-    min-width: 0 !important;
-  }
-
-  /* ── INLINE PADDING REDUCTION ── */
-  [style*="padding:2.5rem"]  { padding: 1.25rem !important; }
-  [style*="padding:4rem 3rem"] { padding: 1.5rem 1.25rem !important; }
-  [style*="padding:5.5rem 3rem"] { padding: 2rem 1.25rem !important; }
-  [style*="padding:4rem 2.5rem"] { padding: 1.75rem 1.25rem !important; }
-
-  /* ── TYPOGRAPHY ── */
-  .sh2, .section-h2 { font-size: clamp(1.5rem, 6vw, 2.2rem) !important; }
-  .lh { font-size: clamp(1.3rem, 5vw, 2rem) !important; }
-  [style*="text-align:right"] { text-align: left !important; }
-  [style*="min-width:120px"] { min-width: 0 !important; }
-
-  /* ── PORTFOLIO ── */
-  .proj-acc-inner { flex-direction: column !important; }
-  .proj-img-wrap { flex: 0 0 200px !important; height: 200px !important; }
-  .proj-right { min-height: 0 !important; }
-  .pj, .proj-item { grid-template-columns: 1fr !important; direction: ltr !important; }
-  .pj * { direction: ltr !important; }
-  .pji, .proj-info { padding: 1.5rem 1.25rem !important; }
-
-  /* ── LEISTUNGEN ACCORDION ── */
-  .acc-inner { grid-template-columns: 1fr !important; padding-left: 0 !important; }
-  .li, .leistung-item { grid-template-columns: 36px 1fr !important; }
-  .li > *:last-child, .leistung-item > *:last-child { grid-column: 2 !important; }
-  .pstep, .process-step {
-    border-right: none !important;
-    border-bottom: 1px solid rgba(0,0,0,.07) !important;
-  }
-
-  /* ── PREISE ── */
-  .plans { grid-template-columns: 1fr !important; }
-  .plan { width: 100% !important; min-width: 0 !important; overflow: visible !important; }
-  .plan-top, .plan-cta, .plan-features {
-    padding-left: 1.25rem !important; padding-right: 1.25rem !important;
-  }
-  .plan-price { font-size: 2.2rem !important; }
-  .price-card-top { flex-direction: column !important; }
-  .price-big { text-align: left !important; }
-
-  /* ── CONTACT ── */
-  .cl, .contact-left {
-    border-right: none !important;
-    border-bottom: 1px solid rgba(0,0,0,.07) !important;
-    padding: 2rem 1.25rem !important;
-  }
-  .cr, .contact-right { padding: 2rem 1.25rem !important; }
-
-  /* ── STATS ── */
-  .stats, .stats-bar {
-    gap: 1.25rem !important; padding: 1.5rem 1.25rem !important;
-    flex-wrap: wrap !important; justify-content: center !important;
-  }
-  .sn, .stat-n { font-size: 1.9rem !important; }
-
-  /* ── TABLES ── */
-  .pt, .compare, .price-table { overflow-x: auto !important; }
-
-  /* ── MISC ── */
-  [style*="width:55%"][style*="opacity"] { display: none !important; }
-  .scroll-hint { display: none !important; }
-  .mq, .marquee-wrap { overflow: hidden !important; }
-  nav { padding: 0 1.25rem !important; height: 56px !important; }
-  [style*="border-right:1px solid rgba(255"] {
-    border-right: none !important;
-    border-bottom: 1px solid rgba(0,0,0,.07) !important;
-  }
-  [style*="border-right:1px solid rgba(200,240"] {
-    border-right: none !important;
-    border-bottom: 1px solid rgba(15,82,87,.12) !important;
-  }
-  .cta-group { flex-direction: column !important; align-items: stretch !important; }
-  .cta-group a { text-align: center !important; justify-content: center !important; }
-  .btn-f, .btn-o { width: 100% !important; justify-content: center !important; }
-
-  /* ── PC-THUMB on mobile ── */
-  .pc-thumb { height: 180px !important; }
-
-  /* ── WARTUNG ── */
-  .price-card-main [style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
-  }
-  .features-grid { grid-template-columns: 1fr !important; }
-  .info-row { grid-template-columns: 1fr !important; }
-}
-
-/* ── FOOTER CENTERING ── */
-  .fbot { padding: 1rem 1.25rem !important; }
-  footer { width: 100% !important; overflow: hidden !important; }
-  [style*="padding:4rem 2.5rem 3rem"] { padding: 2.5rem 1.25rem !important; }
-
-@media (max-width: 500px) {
-  body { padding-top: 56px !important; }
-  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
-  .fi { grid-template-columns: 1fr !important; }
-  .fbot { flex-direction: column !important; text-align: center !important; gap: .5rem !important; }
-  .hero h1 { font-size: clamp(1.8rem, 7vw, 2.5rem) !important; }
-  .pc-thumb { height: 150px !important; }
-  nav { padding: 0 1rem !important; }
-  .ph h1 { font-size: clamp(1.9rem, 7vw, 2.5rem) !important; }
-}
-</style>
-<nav id="nav">
-  <a href="index.html" class="nav-logo brand"><span class="brand-mark"></span>MP<em>Design</em></a>
-  <div class="nav-right">
-    <a href="kontakt.html" class="nav-cta">Anfragen</a>
-    <button class="burger" id="burger" onclick="toggleMob()" aria-label="Menü"><span></span><span></span><span></span></button>
-  </div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html" onclick="closeMob()">Start</a></li>
-    <li><a href="leistungen.html" onclick="closeMob()">Leistungen</a></li>
-    <li><a href="portfolio.html" onclick="closeMob()">Portfolio</a></li>
-    <li><a href="preise.html" onclick="closeMob()">Preise</a></li>
-    <li><a href="kontakt.html" onclick="closeMob()">Kontakt</a></li>
-  </ul>
-</nav>
-
-<div class="lp2">
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="692" height="174"></a>
+  <nav aria-label="Hauptmenü"><ul><li><a href="projekte.html">Projekte</a></li><li><a href="index.html#kunst">Kunst</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+  <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main>
+<div class="page-head"><div class="wrap"><p class="eyebrow">Rechtliches</p><h1>AGB</h1></div></div>
+<div class="legal">
   <div class="eye"><span>Legal</span></div>
   <h1>AGB</h1>
   <span class="st">Allgemeine Geschäftsbedingungen · Stand: November 2026</span>
@@ -288,9 +32,9 @@ nav { position: fixed !important; top: 0 !important; left: 0 !important;
   <h2>§ 2 Leistungen</h2>
   <p>Der Anbieter erbringt insbesondere folgende Leistungen:</p>
   <ul>
-    <li><strong style="color:#1d1d1f;font-weight:500">Website-Erstellung:</strong> Konzeption, Gestaltung und technische Umsetzung einer individuellen Website.</li>
-    <li><strong style="color:#1d1d1f;font-weight:500">Übernahme & Redesign:</strong> Überarbeitung und Modernisierung einer bestehenden Website.</li>
-    <li><strong style="color:#1d1d1f;font-weight:500">Wartung & Pflege:</strong> laufende Betreuung, inhaltliche Änderungen, Updates und Backups einer bestehenden Website.</li>
+    <li><strong >Website-Erstellung:</strong> Konzeption, Gestaltung und technische Umsetzung einer individuellen Website.</li>
+    <li><strong >Übernahme & Redesign:</strong> Überarbeitung und Modernisierung einer bestehenden Website.</li>
+    <li><strong >Wartung & Pflege:</strong> laufende Betreuung, inhaltliche Änderungen, Updates und Backups einer bestehenden Website.</li>
   </ul>
   <p>Art, Umfang, Termine und Vergütung der Leistungen ergeben sich aus dem individuellen Angebot des Anbieters. Ein bestimmter wirtschaftlicher Erfolg (z. B. Suchmaschinen-Platzierungen oder Umsätze) wird nicht geschuldet.</p>
 
@@ -306,9 +50,9 @@ nav { position: fixed !important; top: 0 !important; left: 0 !important;
   <p>Rechnungen werden per E-Mail versandt und sind innerhalb von 14 Tagen ohne Abzug per Überweisung zu begleichen.</p>
 
   <h2>§ 5 Widerrufsrecht für Verbraucher</h2>
-  <p><strong style="color:#1d1d1f;font-weight:500">Widerrufsrecht:</strong> Ist der Kunde Verbraucher, hat er das Recht, den Vertrag binnen 14 Tagen ohne Angabe von Gründen zu widerrufen. Die Frist beträgt 14 Tage ab Vertragsschluss. Zur Ausübung genügt eine eindeutige Erklärung (z. B. per E-Mail an <a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a> oder per Post an Max Pörtner, Richard-Wagner-Str. 58, 65830 Kriftel). Zur Wahrung der Frist reicht die rechtzeitige Absendung.</p>
-  <p><strong style="color:#1d1d1f;font-weight:500">Folgen des Widerrufs:</strong> Im Falle eines Widerrufs werden bereits geleistete Zahlungen unverzüglich, spätestens binnen 14 Tagen, zurückerstattet. Hat der Kunde verlangt, dass die Leistung während der Widerrufsfrist beginnt, hat er einen angemessenen Betrag für die bis zum Widerruf erbrachten Leistungen zu zahlen.</p>
-  <p><strong style="color:#1d1d1f;font-weight:500">Erlöschen:</strong> Das Widerrufsrecht erlischt, wenn der Anbieter die Dienstleistung vollständig erbracht hat und mit der Ausführung erst begonnen hat, nachdem der Kunde dazu seine ausdrückliche Zustimmung gegeben und bestätigt hat, dass er von dem Verlust des Widerrufsrechts bei vollständiger Vertragserfüllung Kenntnis hat.</p>
+  <p><strong >Widerrufsrecht:</strong> Ist der Kunde Verbraucher, hat er das Recht, den Vertrag binnen 14 Tagen ohne Angabe von Gründen zu widerrufen. Die Frist beträgt 14 Tage ab Vertragsschluss. Zur Ausübung genügt eine eindeutige Erklärung (z. B. per E-Mail an <a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a> oder per Post an Max Pörtner, Richard-Wagner-Str. 58, 65830 Kriftel). Zur Wahrung der Frist reicht die rechtzeitige Absendung.</p>
+  <p><strong >Folgen des Widerrufs:</strong> Im Falle eines Widerrufs werden bereits geleistete Zahlungen unverzüglich, spätestens binnen 14 Tagen, zurückerstattet. Hat der Kunde verlangt, dass die Leistung während der Widerrufsfrist beginnt, hat er einen angemessenen Betrag für die bis zum Widerruf erbrachten Leistungen zu zahlen.</p>
+  <p><strong >Erlöschen:</strong> Das Widerrufsrecht erlischt, wenn der Anbieter die Dienstleistung vollständig erbracht hat und mit der Ausführung erst begonnen hat, nachdem der Kunde dazu seine ausdrückliche Zustimmung gegeben und bestätigt hat, dass er von dem Verlust des Widerrufsrechts bei vollständiger Vertragserfüllung Kenntnis hat.</p>
 
   <h2>§ 6 Laufzeit und Kündigung (Wartung & Pflege)</h2>
   <p>Wartungsverträge laufen auf unbestimmte Zeit und können von beiden Seiten mit einer Frist von 14 Tagen zum Monatsende in Textform (z. B. per E-Mail) gekündigt werden. Das Recht zur außerordentlichen Kündigung bleibt unberührt.</p>
@@ -334,26 +78,21 @@ nav { position: fixed !important; top: 0 !important; left: 0 !important;
   <h2>§ 13 Schlussbestimmungen</h2>
   <p>Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Ist der Kunde Kaufmann, ist Gerichtsstand Frankfurt am Main; gegenüber Verbrauchern gilt der gesetzliche Gerichtsstand. Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen unberührt.</p>
 
-  <div style="margin-top:3.5rem"><a href="index.html" class="btn-o">← Zurück zur Startseite</a></div>
-</div>
-
-<footer class="ft2">
-  <div class="ft2-cta">
-    <h2>Lass uns etwas<br><span>Gutes bauen.</span></h2>
-    <a href="kontakt.html" class="btn-f">Projekt anfragen →</a>
   </div>
-  <div class="ft2-grid">
-    <div><a href="index.html" class="nav-logo brand"><span class="brand-mark"></span>MP<em>Design</em></a><p>Websites für Unternehmen und Selbstständige aus dem Rhein-Main-Gebiet.</p></div>
-    <div class="ft2-col"><b>Seiten</b><a href="leistungen.html">Leistungen</a><a href="portfolio.html">Portfolio</a><a href="preise.html">Preise</a><a href="kontakt.html">Kontakt</a></div>
-    <div class="ft2-col"><b>Projekte</b><a href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a></div>
-    <div class="ft2-col"><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="big rv">Lass uns etwas<br><em>bauen.</em></p>
+    <a class="mail rv d1" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com ↗</a>
+    <div class="foot-grid">
+      <div><img class="foot-logo" src="img/logo.png" alt="brax design" width="692" height="174"><p>Software, Kunst und Web von Max Pörtner – aus Kriftel bei Frankfurt.</p></div>
+      <div><b>Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="kontakt.html">Kontakt</a></div>
+      <div><b>Projekte</b><a href="https://inneryield.de" target="_blank" rel="noopener">nuvalu</a><a href="https://unicockpit.de" target="_blank" rel="noopener">UniCockpit</a><a href="https://knowy.cc" target="_blank" rel="noopener">Knowy</a><a href="https://braxart23.com" target="_blank" rel="noopener">Braxart</a></div>
+      <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
+    </div>
+    <div class="copy"><span>© 2026 brax design · Max Pörtner</span><span>Gestaltet und entwickelt in Kriftel.</span></div>
   </div>
-  <div class="ft2-bot"><span>© 2026 Max Pörtner · Kriftel</span><span>Gemacht mit Sorgfalt.</span></div>
 </footer>
-
-<script>
-function toggleMob(){var l=document.getElementById('navLinks'),b=document.getElementById('burger');var o=l.classList.toggle('open');b.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}
-function closeMob(){var l=document.getElementById('navLinks'),b=document.getElementById('burger');if(l)l.classList.remove('open');if(b)b.classList.remove('open');document.body.style.overflow='';}
-</script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
