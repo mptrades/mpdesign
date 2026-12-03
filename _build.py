@@ -2,11 +2,18 @@
 (Files starting with "_" are not published by GitHub Pages.)"""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-V = '12'  # bump to bust browser caches after CSS/JS changes
+V = '13'  # bump to bust browser caches after CSS/JS changes
+
+LI = 'https://www.linkedin.com/in/max-p%C3%B6rtner'
+IG = 'https://www.instagram.com/_braxart_/'
+LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>'
+IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>'
+MNAV = [('projekte.html', 'Projekte', 'nuvalu, UniCockpit, Knowy', 'img/inneryield.jpg'), ('index.html#kunst', 'Kunst', 'Braxart · Pop Art & Graffiti', 'img/a-red.jpg'), ('ueber.html', 'Über mich', 'Wer hinter brax design steckt', 'img/max.jpg'), ('kontakt.html', 'Kontakt', 'Projekt oder Auftragsarbeit', 'img/logo-mark.webp')]
 
 NAV = [('projekte.html', 'Projekte'), ('index.html#kunst', 'Kunst'), ('ueber.html', 'Über mich'), ('kontakt.html', 'Kontakt')]
 
 def page(file, title, desc, body, intro=''):
+    mlinks = ''.join(f'<li style="--d:{i}"><a href="{h}"><img src="{im}" alt="" width="44" height="44"><span><b>{t}</b><small>{d}</small></span></a></li>' for i, (h, t, d, im) in enumerate(MNAV, 1))
     links = ''.join(f'<li><a href="{h}"{" aria-current=page" if h == file else ""}>{t}</a></li>' for h, t in NAV)
     return f'''<!doctype html>
 <html lang="de">
@@ -30,8 +37,16 @@ def page(file, title, desc, body, intro=''):
 {intro}<header class="nav">
   <a class="logo" href="index.html" aria-label="brax design – Startseite"><img src="img/logo.png" alt="brax design" width="582" height="140"></a>
   <nav aria-label="Hauptmenü"><ul>{links}</ul></nav>
-  <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+  <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
 </header>
+<div class="mnav" id="mnav">
+  <button class="mnav-bg" aria-label="Menü schließen" tabindex="-1"></button>
+  <nav class="mnav-card" aria-label="Menü">
+    <ul>{mlinks}</ul>
+    <div class="mnav-row" style="--d:5"><a href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a><a href="mailto:mpoertner06@gmail.com">E-Mail</a><a class="sq li" href="{LI}" target="_blank" rel="noopener" aria-label="Max Pörtner auf LinkedIn">{LI_SVG}</a><a class="sq ig" href="{IG}" target="_blank" rel="noopener" aria-label="Braxart auf Instagram">{IG_SVG}</a></div>
+    <a class="mnav-cta" href="kontakt.html" style="--d:6">Projekt anfragen →</a>
+  </nav>
+</div>
 <main>
 {body}
 </main>
@@ -42,7 +57,7 @@ def page(file, title, desc, body, intro=''):
     <a class="foot-btn" href="kontakt.html"><span>Schreib<br>mir →</span></a>
   </div>
   <div class="foot-word" aria-hidden="true">brax design</div>
-  <div class="copy"><div><b class="mono">Kontakt</b><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><a href="kontakt.html">Kontaktformular</a></div><div><b class="mono">Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="index.html#kunst">Kunst</a></div><div><b class="mono">Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><p class="mono">© 2026 Max Pörtner</p></div>
+  <div class="copy"><div><b class="mono">Kontakt</b><a href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a><a href="kontakt.html">Kontaktformular</a></div><div><b class="mono">Seiten</b><a href="projekte.html">Projekte</a><a href="ueber.html">Über mich</a><a href="index.html#kunst">Kunst</a></div><div><b class="mono">Social</b><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a></div><div><b class="mono">Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><p class="mono">© 2026 Max Pörtner</p></div>
 </footer></div>
 <script src="main.js?v={V}" defer></script>
 </body>
@@ -110,7 +125,7 @@ HOME = f'''<section class="hero" data-p="top">
     <div class="art-txt">
       <p class="mono" style="color:var(--mint)">(Kunst)</p>
       <h2>Pop Art und Graffiti <span style="color:#7d807a">auf Leinwand.</span></h2>
-      <p>Leistungskurs Kunst, Praktikum in einer Grafikagentur – und seitdem eigene Bilder unter dem Namen Braxart, die verkauft und ausgestellt werden.</p>
+      <p>Großformatige Bilder unter dem Namen Braxart – verkauft, ausgestellt und auf Anfrage als Auftragsarbeit.</p>
       <a class="pill" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com ↗</a>
     </div>
     <figure data-tilt class="a1" style="--s:-80px"><img src="img/a-room.jpg" alt="Braxart-Gemälde im Wohnraum" loading="lazy"></figure>
@@ -173,7 +188,7 @@ CONTACT = head('Kontakt', 'Schreib mir', 'Eine Idee, ein Projekt, ein Bild als A
   <div class="rv">
     <p class="mono mute">(E-Mail)</p>
     <a class="big-mail" href="mailto:mpoertner06@gmail.com">mpoertner06@gmail.com</a>
-    <div class="info mono"><div><span class="mute">Ort</span><span>Kriftel bei Frankfurt</span></div><div><span class="mute">Kunst</span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></div><div><span class="mute">Zeit</span><span id="clock">--:--</span></div></div>
+    <div class="info mono"><div><span class="mute">Ort</span><span>Kriftel bei Frankfurt</span></div><div><span class="mute">Kunst</span><a class="link" href="https://braxart23.com" target="_blank" rel="noopener">braxart23.com</a></div><div><span class="mute">LinkedIn</span><a class="link" href="'+LI+'" target="_blank" rel="noopener">Max Pörtner</a></div><div><span class="mute">Instagram</span><a class="link" href="'+IG+'" target="_blank" rel="noopener">@_braxart_</a></div></div>
   </div>
   <form id="contact-form" class="form-card rv d1" action="https://formspree.io/f/mrerobrq" method="POST">
     <h2>Erzähl mir von <span style="color:var(--mint)">deiner Idee.</span></h2>

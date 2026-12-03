@@ -3,11 +3,16 @@ const $ = (s, r = document) => r.querySelectorAll(s);
 const nav = document.querySelector('.nav');
 let lastY = scrollY;
 
-document.querySelector('.burger').addEventListener('click', e => {
-  const open = document.body.classList.toggle('menu-open');
-  e.currentTarget.setAttribute('aria-expanded', open);
-});
-$('.nav ul a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+const burger = document.querySelector('.burger');
+const setMenu = open => {
+  document.body.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('.mnav a, .mnav-bg').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -42,7 +47,7 @@ function frame() {
     el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
   }
   // coverflow: rotate project cards by their distance from the viewport centre
-  for (const c of cards) {
+  if (innerWidth > 900) for (const c of cards) {
     const r = c.getBoundingClientRect(), d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - innerWidth / 2) / innerWidth));
     c.style.setProperty('--r', d.toFixed(3)); c.style.setProperty('--r2', Math.abs(d).toFixed(3));
   }
